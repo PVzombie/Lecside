@@ -1,0 +1,52 @@
+{
+  "description": "Formal Windows release payload requirements. Do not copy the development folder wholesale.",
+  "required_data": [
+    "assets/",
+    "models/small.en/config.json",
+    "models/small.en/model.bin",
+    "models/small.en/tokenizer.json",
+    "models/small.en/vocabulary.txt",
+    "models/small.en/LICENSE.txt",
+    "models/small.en/MODEL-NOTICE.txt",
+    "extensions/harness-desktop/lessonscribe-harness-bridge.tgz",
+    "extensions/web-companion/manifest.json",
+    "extensions/web-companion/identity.js",
+    "extensions/web-companion/background.js",
+    "extensions/web-companion/site-adapters.js",
+    "extensions/web-companion/content-script.js",
+    "extensions/web-companion/popup.html",
+    "extensions/web-companion/popup.css",
+    "extensions/web-companion/popup.js",
+    "extensions/web-companion/icons/icon-16.png",
+    "extensions/web-companion/icons/icon-32.png",
+    "extensions/web-companion/icons/icon-48.png",
+    "extensions/web-companion/icons/icon-128.png",
+    "使用说明.txt",
+    "使用说明.html"
+  ],
+  "settings": {
+    "source": "release-template/settings.json",
+    "destination": "settings.json"
+  },
+  "exclude_runtime_data": [
+    "sessions/",
+    "logs/",
+    "backups/",
+    ".venv/",
+    "_vendor/",
+    "__pycache__/",
+    "tests/",
+    "*.dpapi",
+    "*.lnk",
+    "Start.vbs",
+    "models/cache/",
+    "settings.json",
+    "extensions/web-companion/tests/"
+  ],
+  "notes": "Bundle only small.en. Optional larger CT2 models download on demand to the current user's application data; no downloaded models or keys belong in the installer. Install requirements including websockets in the release environment. Include the bundled Harness Desktop bridge tarball and only the listed Edge extension runtime files (not fixtures). Keep the unpacked Edge extension directory at a stable on-disk installation path, outside temporary extraction. Use only the fresh settings template, not development settings. At installation create a normal Windows shortcut named Lecside · 课畔 inside the installed folder, pointing to the local executable (the current source setup generates it in prepare.py); never copy a developer shortcut or require Start.vbs. Install the optional Harness bridge only upon explicit request after Harness has exited safely. Never copy user accounts, tokens, chat IDs, or private lessons. Before commercial distribution, complete step-by-step user documentation for every API: official account registration, product activation, key creation, endpoint where needed, software configuration/test, free-quota expiration and possible paid usage; clearly distinguish cloud ASR from web companion.",
+  "generated_inputs": [
+    "models/small.en/model.bin",
+    "extensions/harness-desktop/lessonscribe-harness-bridge.tgz"
+  ],
+  "source_distribution": "Get the pinned model via fetch_small_model.py; create the optional source-only npm bundle via build_bridge_bundle.py. Neither generated file is tracked."
+}

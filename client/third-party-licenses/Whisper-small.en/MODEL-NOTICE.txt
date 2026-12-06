@@ -1,0 +1,7 @@
+Whisper small.en model — CTranslate2 format
+Original model: OpenAI Whisper small.en
+Original copyright and license: see LICENSE.txt
+CTranslate2 conversion: Systran/faster-whisper-small.en
+Model source: https://huggingface.co/Systran/faster-whisper-small.en
+Model card license: MIT
+The model files are distributed unmodified.

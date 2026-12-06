@@ -1,0 +1,198 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lecside · 课畔 0.8.5 使用说明 · 图文版</title><style>
+:root{color-scheme:light;--ink:#141b2d;--muted:#475569;--brand:#313bb8;--paper:#f4f6fb;--line:#e2e8f2;--white:#fff;--accent:#cf263f;--amber:#9a631a;font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.8;font-size:15px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.topbar{max-width:1250px;margin:auto;display:flex;align-items:center;gap:15px;padding:22px 30px}
+.brand-icon{width:48px;height:48px;object-fit:contain;flex:none}
+h1{font-size:25px;line-height:1.35;margin:0 0 3px}.subtitle{color:var(--muted);font-size:13px;margin:0}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:28px;max-width:1250px;margin:auto;padding:24px 30px 60px}
+nav{align-self:start;position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}
+nav h2{margin:0 0 8px;font-size:14px;color:var(--muted)}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:8px 10px;margin:2px 0;border-radius:7px;font-size:13px;line-height:1.5}
+nav a:hover,nav a:focus-visible{color:var(--brand);background:#eef0ff;outline:none}
+main{min-width:0}
+.intro{background:#eef0ff;border:1px solid #c7cefa;padding:18px 22px;border-radius:12px;margin-bottom:18px;color:#2f3781}
+.intro strong{display:block;font-size:16px;margin-bottom:3px}
+.intro p{margin:0;font-size:14px}
+section{margin:0 0 20px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:25px 28px;min-width:0}
+section h2{font-size:21px;line-height:1.45;margin:0 0 15px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+section h3{font-size:17px;line-height:1.5;margin:25px 0 9px;color:var(--brand)}
+p{margin:8px 0;overflow-wrap:anywhere}
+ul{padding-left:22px;margin:8px 0}li{margin:8px 0}
+.step{margin:14px 0 7px;font-weight:500}
+.substep{padding-left:12px;border-left:3px solid #e0e5fa;margin:12px 0;white-space:pre-wrap}
+.notice{padding:11px 14px;background:#fff8e8;border:1px solid #f1d7a3;border-radius:8px;color:#734b17}
+.code{background:#f1f4f9;border:1px solid var(--line);border-radius:8px;padding:10px 13px;font-family:Consolas,monospace;overflow-wrap:anywhere}
+.launcher-card{display:flex;align-items:center;gap:13px;background:#f8f9fc;border:1px solid var(--line);border-radius:9px;margin:12px 0;padding:13px 16px}
+.launcher-card img{width:48px;height:48px;object-fit:contain}.launcher-card strong{display:block;font-size:15px}.launcher-card span{display:block;color:var(--muted);font-size:13px}
+a{color:var(--brand)}
+figure{margin:20px auto 25px;background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:14px;max-width:100%}
+figcaption{font-size:14px;font-weight:700;margin:0 0 11px;color:var(--ink)}
+.shot{position:relative;margin:auto;width:100%;overflow:hidden;background:#fff;border:1px solid #d7ddeb;border-radius:8px;line-height:0}
+.shot img{width:100%;height:auto;display:block}
+.marks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.marks rect{stroke:var(--accent);stroke-width:2.4;fill:#e72d450a;vector-effect:non-scaling-stroke}
+.marks circle{fill:var(--accent);stroke:#fff;stroke-width:1.4;vector-effect:non-scaling-stroke}
+.marks text{fill:#fff;font-family:"Segoe UI",sans-serif;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 15px;margin:13px 0 0;padding:0}
+.legend li{display:flex;align-items:flex-start;gap:6px;color:var(--muted);font-size:13px;margin:0}
+.legend .dot{height:21px;width:21px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border-radius:50%;font-size:12px;font-weight:700;flex:none;line-height:1}
+.original{font-size:12px;text-align:right;margin:8px 0 0}.original a{text-decoration:none}
+.image-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.foot{max-width:1250px;margin:auto;padding:0 30px 35px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:850px){.layout{display:block;padding:14px}.topbar{padding:17px 16px}nav{position:static;margin-bottom:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}nav h2{grid-column:1/-1}section{padding:18px 16px}figure{padding:10px}}
+@media(max-width:480px){body{font-size:14px}.topbar h1{font-size:20px}.layout{padding:10px}section h2{font-size:19px}nav a{font-size:12px}.legend{display:block}.legend li{margin:5px 0}}
+@media print{html{scroll-behavior:auto}body{background:#fff;font-size:11pt}.layout{display:block;max-width:none;padding:0}nav,.original,.foot{display:none}.topbar{padding:10px 0}section{padding:10px 0;border:0;margin:0 0 12px;break-inside:auto}figure{break-inside:avoid;padding:8px}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><p>开源源码版：下载安装包以外的源码不包含模型权重或服务端密钥，请先按 README.md 准备依赖和模型。AI 默认关闭，赛事服务未默认连接，可显式配置自己的 HTTPS 服务；安装包与源码版的默认配置不同。图文说明中的部分截图为早期版本的匿名示例。</p>
+<header><div class="topbar"><img class="brand-icon" src="assets/refresh/brand.png" alt="课畔"><div><h1>Lecside · 课畔 0.8.5 使用说明</h1><p class="subtitle">离线图文手册 · 操作截图与编号标注</p></div></div></header>
+<p style='padding:12px 18px;margin:0;background:#eef1ff;color:#394775'>部分图文截图沿用改名前的「随堂听写」，操作与新版一致；新版扩展名称为「课畔 · 网页陪读」。为兼容旧版，原课堂记录和设置目录保持不变。</p>
+<div class="layout"><nav aria-label="章节目录"><h2>章节目录</h2><a href="#usage-notice">使用须知与风险说明</a><a href="#chapter-1">一、安装与打开</a><a href="#chapter-2">二、首次上手（五步开始上课）</a><a href="#chapter-3">三、英文识别模型与费用说明</a><a href="#chapter-4">四、课堂记录与实用工具</a><a href="#chapter-5">五、AI 陪读与翻译（赛事版推荐免费陪读）</a><a href="#chapter-6">六、文件保存与录音自动清理</a><a href="#chapter-7">七、合规授权、隐私与密钥安全</a><a href="#chapter-8">八、开源组件与许可证</a><a href="#appendix">附：使用帮助与故障检查</a></nav><main>
+<div class="intro"><strong>第一次使用？</strong><p>从「首次上手」开始。图中的红色编号对应下方的操作说明；所有截图仅使用示例数据。</p></div>
+<section id="usage-notice"><h2>使用须知与风险说明</h2>
+<p class="intro"><strong>使用前请阅读</strong></p>
+<ol>
+<li><strong>第三方 AI 服务</strong><p>课畔为独立开发的课堂学习辅助软件。第三方 AI 服务的使用条件、额度、费用及可用性以对应平台的规定为准。</p></li>
+<li><strong>网页陪读功能</strong><p>网页陪读属于实验性功能，通过浏览器扩展在用户指定的聊天中提交课堂文字。平台更新、服务规则调整、访问限制等因素可能导致功能暂时中断或账号使用受到限制。请在启用前确认对应平台允许这种接入方式，并遵守其用户协议；如果平台明确禁止、限制或提示异常，请停止自动陪读，改用本地转写及手动复制。</p></li>
+<li><strong>识别与翻译准确性</strong><p>语音转写及 AI 翻译可能存在错词、漏词或理解偏差，重要课堂内容请结合原始录音核对。</p></li>
+<li><strong>费用说明</strong><p>软件售价仅包含课畔本身。使用第三方云端识别及 AI 服务可能产生额外费用，由对应平台结算。</p></li>
+<li><strong>隐私与课堂授权</strong><p>请在获得必要授权的前提下录制、上传及处理课堂内容。开启云端识别或 AI 陪读后，相应录音或文字将按所选功能发送至指定服务。</p></li>
+<li><strong>售后与维护</strong><p>软件自身的功能故障可联系开发者反馈并获得相应协助。第三方服务变化可能影响部分功能的可用性，售后及争议处理遵循适用法律与交易平台规则。</p></li>
+</ol>
+<p>相关平台规则：<a href="https://www.doubao.com/legal/terms" target="_blank" rel="noopener noreferrer">豆包用户协议</a> · <a href="https://cdn.deepseek.com/policies/zh-CN/deepseek-terms-of-use.html" target="_blank" rel="noopener noreferrer">DeepSeek 用户协议</a> · <a href="https://policies.google.com/terms?hl=zh-CN" target="_blank" rel="noopener noreferrer">Google 服务条款（适用于 Gemini）</a></p>
+</section>
+<section id="chapter-1"><h2>一、安装与打开</h2>
+<p class="step">1. 本软件提供 Windows x64 独立安装版，建议在 Windows 10 或 Windows 11 使用。无需另装 Python 或运行命令。</p>
+<p class="step">2. 双击课畔安装程序，按向导完成安装。软件自带 small.en 英文识别模型和运行组件，首次启动无需注册或下载模型即可选择离线识别。</p>
+<p class="step">3. 安装完成后，从 Windows 开始菜单或桌面快捷方式打开「Lecside · 课畔」。请勿随意删除或移动安装目录内的内部文件，以免影响还未卸载的浏览器扩展。</p>
+<div class="launcher-card"><img src="assets/refresh/brand.png" alt="课畔图标"><div><strong>课畔</strong><span>安装完成后从开始菜单或桌面打开。</span></div></div>
+</section>
+<section id="chapter-2"><h2>二、首次上手（五步开始上课）</h2>
+<p class="">首次打开软件会自动弹出「新手引导」，按屏幕上的五步完成设置：选择声音来源和录音设备、选择英文识别模型、试录、按需设置 AI 陪读，以及选择正式课堂录音的保留期限。新手引导可随时跳过，不强制录音或开启 AI；以后也可以从主界面底部点击「新手引导」重新打开。</p>
+<figure id="figure-1"><figcaption>图 1 · 第一次启动的主界面</figcaption><div class="shot" style="max-width:1100px"><img src="assets/guide/manual/first-use.png" alt="第一次启动的主界面" loading="lazy" width="1180" height="800"><svg class="marks" viewBox="0 0 1180 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="18.0" y="367.0" width="250.0" height="38.0" rx="5"/><circle cx="20.4" cy="364.1" r="16"/><text x="20.4" y="364.1" font-size="16.8">1</text><rect x="398.0" y="757.0" width="86.0" height="36.0" rx="5"/><circle cx="400.4" cy="754.1" r="16"/><text x="400.4" y="754.1" font-size="16.8">2</text><rect x="179.0" y="116.0" width="90.0" height="40.0" rx="5"/><circle cx="181.4" cy="113.1" r="16"/><text x="181.4" y="113.1" font-size="16.8">3</text></svg></div><ol class="legend"><li><span class="dot">1</span>英文识别模型：第一次需主动选择</li><li><span class="dot">2</span>新手引导：随时可以重新打开</li><li><span class="dot">3</span>录音保存：随时调整之后课堂的保留期限</li></ol><p class="image-note">软件首次启动也会自动打开新手引导。</p><p class="original"><a href="assets/guide/manual/first-use.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="step">1. 选好声音来源和录音设备：线下课堂可选麦克风，建议优先检查系统默认设备的收音效果。</p>
+<figure id="figure-2"><figcaption>图 2 · 第 1 步：声音来源和录音设备</figcaption><div class="shot" style="max-width:670px"><img src="assets/guide/manual/onboard-source.png" alt="第 1 步：声音来源和录音设备" loading="lazy" width="670" height="520"><svg class="marks" viewBox="0 0 670 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="32" y="194" width="604" height="40" rx="5"/><circle cx="34" cy="192" r="13"/><text x="34" y="192" font-size="13.7">1</text><rect x="33" y="278" width="469" height="41" rx="5"/><circle cx="35" cy="276" r="13"/><text x="35" y="276" font-size="13.7">2</text><rect x="506" y="274" width="130" height="51" rx="5"/><circle cx="508" cy="272" r="13"/><text x="508" y="272" font-size="13.7">3</text><rect x="521" y="460" width="132" height="53" rx="5"/><circle cx="523" cy="458" r="13"/><text x="523" y="458" font-size="13.7">4</text></svg></div><ol class="legend"><li><span class="dot">1</span>线下课堂选择麦克风，线上课堂选择电脑声音</li><li><span class="dot">2</span>选择录音设备，一般先用默认设备</li><li><span class="dot">3</span>找不到设备时点击刷新</li><li><span class="dot">4</span>完成后进入下一步</li></ol><p class="original"><a href="assets/guide/manual/onboard-source.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="step">2. 选择英文识别模型：首次打开时模型默认留空，需自行选择，之后会自动记住上次选择。第一次上手推荐先选内置的 small.en，安装后即可免费离线识别，无需申请 API。其他离线大模型和云端模型说明见下一节。</p>
+<figure id="figure-3"><figcaption>图 3 · 第 2 步：选择英文识别模型</figcaption><div class="shot" style="max-width:670px"><img src="assets/guide/manual/onboard-model.png" alt="第 2 步：选择英文识别模型" loading="lazy" width="670" height="520"><svg class="marks" viewBox="0 0 670 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="44" y="203" width="168" height="52" rx="5"/><circle cx="46" cy="201" r="13"/><text x="46" y="201" font-size="13.7">1</text><rect x="33" y="304" width="604" height="39" rx="5"/><circle cx="35" cy="302" r="13"/><text x="35" y="302" font-size="13.7">2</text></svg></div><ol class="legend"><li><span class="dot">1</span>没有 API 的新手可选择内置 small.en</li><li><span class="dot">2</span>也可以在下拉框里选择其他模型</li></ol><p class="original"><a href="assets/guide/manual/onboard-model.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="step">3. 试录检查：使用线下/麦克风时，点击“试录 10 秒”并说两句英文；使用线上/电脑声音时，请先播放一段英文语音或视频再点击“试录 10 秒”（自己朗读不会进入电脑播放音源），确认转写文字正常、收音电平有明显反应即可。</p>
+<figure id="figure-4"><figcaption>图 4 · 第 3 步：试录 10 秒</figcaption><div class="shot" style="max-width:670px"><img src="assets/guide/manual/onboard-trial.png" alt="第 3 步：试录 10 秒" loading="lazy" width="670" height="520"><svg class="marks" viewBox="0 0 670 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="32" y="281" width="133" height="53" rx="5"/><circle cx="34" cy="279" r="13"/><text x="34" y="279" font-size="13.7">1</text><rect x="32" y="195" width="595" height="51" rx="5"/><circle cx="34" cy="193" r="13"/><text x="34" y="193" font-size="13.7">2</text><rect x="32" y="344" width="595" height="94" rx="5"/><circle cx="34" cy="342" r="13"/><text x="34" y="342" font-size="13.7">3</text><rect x="497" y="281" width="130" height="53" rx="5"/><circle cx="499" cy="279" r="13"/><text x="499" y="279" font-size="13.7">4</text></svg></div><ol class="legend"><li><span class="dot">1</span>点击开始试录</li><li><span class="dot">2</span>麦克风模式可朗读这句英文</li><li><span class="dot">3</span>确认这里出现识别文字</li><li><span class="dot">4</span>需要时可以跳过试录</li></ol><p class="original"><a href="assets/guide/manual/onboard-trial.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="step">4. AI 陪读：赛事版推荐免费陪读，首次选择启用或仅转写；未选择时在第一次正式上课或导入时确认。选择后可随时在 AI 陪读设置关闭或切换，无需重复确认。</p>
+<p class="step">5. 录音保存：选择「不自动删除」「课后 1 小时」「课后 24 小时（推荐）」或「课后 7 天」，确认完成后记住选择。只影响之后开始的正式课堂原始录音，不影响文字和字幕。新用户若直接跳过，原始录音默认保留；以后可在主界面侧栏点击「录音保存」更改。</p>
+<figure id="figure-20"><figcaption>图 4A · 第 5 步：录音保存</figcaption><div class="shot" style="max-width:670px"><img src="assets/guide/manual/onboard-retention.png" alt="第 5 步：录音保存" loading="lazy" width="670" height="520"><svg class="marks" viewBox="0 0 670 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="33" y="195" width="220" height="121" rx="5"/><circle cx="35" cy="193" r="13"/><text x="35" y="193" font-size="13.7">1</text><rect x="33" y="328" width="605" height="57" rx="5"/><circle cx="35" cy="326" r="13"/><text x="35" y="326" font-size="13.7">2</text><rect x="518" y="460" width="135" height="53" rx="5"/><circle cx="520" cy="458" r="13"/><text x="520" y="458" font-size="13.7">3</text></svg></div><ol class="legend"><li><span class="dot">1</span>按复习需要选择一项录音保存期限，推荐课后 24 小时</li><li><span class="dot">2</span>异常录音先保留，设置只对之后的正式课堂生效</li><li><span class="dot">3</span>确认后点击完成，记住本次选择</li></ol><p class="original"><a href="assets/guide/manual/onboard-retention.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="step">正式上课与结束：上课时点击“开始上课”，下课后点击“停止并保存”，等最后一段内容处理完成即可。</p>
+<figure id="figure-5"><figcaption>图 5 · 准备就绪后开始上课</figcaption><div class="shot" style="max-width:1100px"><img src="assets/guide/manual/ready.png" alt="准备就绪后开始上课" loading="lazy" width="1180" height="800"><svg class="marks" viewBox="0 0 1180 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="21.0" y="606.0" width="254.0" height="46.0" rx="5"/><circle cx="23.4" cy="603.1" r="16"/><text x="23.4" y="603.1" font-size="16.8">1</text><rect x="22.0" y="711.0" width="122.0" height="38.0" rx="5"/><circle cx="24.4" cy="708.1" r="16"/><text x="24.4" y="708.1" font-size="16.8">2</text><rect x="1052.5" y="11.0" width="105.0" height="34.0" rx="5"/><circle cx="1054.9" cy="18.0" r="16"/><text x="1054.9" y="18.0" font-size="16.8">3</text></svg></div><ol class="legend"><li><span class="dot">1</span>点击开始上课</li><li><span class="dot">2</span>需要时再次试录</li><li><span class="dot">3</span>如需翻译可打开 AI 陪读设置</li></ol><p class="image-note">如果只想记录英文，AI 陪读可以保持关闭。</p><p class="original"><a href="assets/guide/manual/ready.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+</section>
+<section id="chapter-3"><h2>三、英文识别模型与费用说明</h2>
+<h3>（一）本机离线模型（识别无需 API 密钥和语音费用）</h3>
+<ul>
+<li>small.en（入门档，已内置）：占用较少、容易及时完成分段转写，安装后即可使用。一般电脑或第一次上手可先选它。</li>
+<li>distil-large-v3.5（进阶档，英语课堂优先推荐）：专为英文语音识别优化，通常比 small.en 更准确。对于课畔常用的 15～30 秒英文分段，优先尝试它。模型下载约 1.52 GB。</li>
+<li>large-v3-turbo（高精度备选，长录音优先推荐）：通常也比 small.en 更准确。它在公开长音频评测中优于 distil-large-v3.5，适合希望导入长录音、或者发现实际录音用它识别更好的用户。模型下载约 1.62 GB。</li>
+<li>怎么选？英语课堂分段转写，追求识别质量时推荐先试 distil-large-v3.5，其次 large-v3-turbo；电脑性能不足就选 small.en。两个大模型都属于高精度档，实际口音、环境和设备会影响效果。公开评测中 distil-large-v3.5 在短音频略占优势，large-v3-turbo 在长音频略占优势。 <a href="https://huggingface.co/distil-whisper/distil-large-v3.5" target="_blank" rel="noopener noreferrer">查看公开评测</a></li>
+<li>两个进阶离线模型不预装，首次选择时可免费下载，下载后无需 API 密钥或语音识别费用。它们需要更多磁盘空间和内存，首次加载及处理可能更慢。建议先试录 10 秒，并确认每段能及时转写，再用于正式课堂。</li>
+</ul>
+<h3>（二）云端识别模型（需使用个人 API 账户）</h3>
+<p class="">首次选择每个云端模型时，界面右侧都会出现对应的 API 使用攻略入口，可点「看这里攻略」查看或点「忽略」；忽略后仍可随时点击模型旁的「攻略」按钮查看。</p>
+<figure id="figure-6"><figcaption>图 6 · 云端识别模型的攻略和密钥入口</figcaption><div class="shot" style="max-width:1100px"><img src="assets/guide/manual/cloud-api.png" alt="云端识别模型的攻略和密钥入口" loading="lazy" width="1180" height="800"><svg class="marks" viewBox="0 0 1180 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="18.0" y="367.0" width="250.0" height="38.0" rx="5"/><circle cx="20.4" cy="364.1" r="16"/><text x="20.4" y="364.1" font-size="16.8">1</text><rect x="188.0" y="329.5" width="78.0" height="37.0" rx="5"/><circle cx="190.4" cy="326.6" r="16"/><text x="190.4" y="326.6" font-size="16.8">2</text><rect x="982.0" y="221.5" width="104.0" height="37.0" rx="5"/><circle cx="984.4" cy="218.6" r="16"/><text x="984.4" y="218.6" font-size="16.8">3</text><rect x="139.0" y="329.5" width="47.0" height="37.0" rx="5"/><circle cx="141.4" cy="326.6" r="16"/><text x="141.4" y="326.6" font-size="16.8">4</text></svg></div><ol class="legend"><li><span class="dot">1</span>选择对应的云端模型</li><li><span class="dot">2</span>填写所选平台的密钥</li><li><span class="dot">3</span>首次出现的 API 攻略</li><li><span class="dot">4</span>以后可从攻略按钮重新查看</li></ol><p class="original"><a href="assets/guide/manual/cloud-api.png" target="_blank" rel="noopener">查看原始截图</a></p></figure><figure id="figure-7"><figcaption>图 7 · 按所选平台查看注册、密钥和费用攻略</figcaption><div class="shot" style="max-width:586px"><img src="assets/guide/manual/api-guide.png" alt="按所选平台查看注册、密钥和费用攻略" loading="lazy" width="586" height="635"><svg class="marks" viewBox="0 0 586 635" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="30.0" y="82.0" width="524.0" height="42.0" rx="5"/><circle cx="31.9" cy="79.7" r="13"/><text x="31.9" y="79.7" font-size="13.7">1</text><rect x="35.0" y="160.0" width="510.0" height="240.0" rx="5"/><circle cx="37.0" cy="157.7" r="13"/><text x="37.0" y="157.7" font-size="13.7">2</text><rect x="23.0" y="458.0" width="538.0" height="104.0" rx="5"/><circle cx="24.9" cy="455.7" r="13"/><text x="24.9" y="455.7" font-size="13.7">3</text></svg></div><ol class="legend"><li><span class="dot">1</span>费用提醒</li><li><span class="dot">2</span>按步骤操作</li><li><span class="dot">3</span>点击官方入口</li></ol><p class="original"><a href="assets/guide/manual/api-guide.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<ul>
+<li>gpt-transcribe：在云端密钥设置中填写自己的 OpenAI API 密钥。</li>
+<li>qwen-audio-3.1-asr-flash：点击百炼设置，填写自己的百炼 API 密钥及控制台提供的接口地址。</li>
+<li>doubao-asr-2.0：点击豆包密钥，在火山引擎豆包语音控制台开通流式语音识别 2.0（小时版）后填写自己的 API 密钥。注意：它与豆包网页版账号或网页陪读不是同一种接口。</li>
+<li>费用提醒：所有云端识别 API 均可能产生费用，由对应 API 账户结算；免费额度及有效期以各平台规则为准。</li>
+</ul>
+</section>
+<section id="chapter-4"><h2>四、课堂记录与实用工具</h2>
+<ul>
+<li>转写节奏与断句：右上角提供标准（30 秒／停顿 1.0 秒）、快速（15 秒／停顿 0.8 秒）、代听（120 秒／停顿 1.5 秒）三种预设。左侧可直接选择转写间隔，云端支持 15、30、120 秒，本机还支持 60 秒；停顿换行用于本机识别。</li>
+<li>课前词表：可按课程保存主题、英文术语和可选中文译名，其中的英文术语会作为识别参考。若识别结果只是已设置的课程标题（包括重复标题），软件会自动拦截，不发送给 AI，并保留需要核对的录音；若标题后另有明确独立的课堂讲话，则保留后续内容。</li>
+<li>查看与复制：英文识别结果按时间段显示为卡片，每段都可单独复制；点击“复制新增”只复制尚未复制的新内容，方便手动粘贴到其他软件。</li>
+<li>回听原音：录音与转写结束后，在任意英文卡片上点击「试听原音」，即可播放该卡片时间范围的原始录音；再次点击停止，播放另一段时自动切换。原音已清理或不可用时仍可查看、复制文字，试听不会延长录音的保留期限，也不会调用 AI。</li>
+<li>知乎查证：在英文转写卡片中选中术语后点击「知乎查证」，可编辑查询词并主动查询知乎相关内容，点击「查看原文」阅读来源。赛事体验每台安装每日最多 20 次应用内查证；网页搜索不占此额度。仅提交确认的查询词和匿名体验标识，不上传课堂音频。</li>
+</ul>
+<figure id="figure-8"><figcaption>图 8 · 录音中：查看文字、复制及保存</figcaption><div class="shot" style="max-width:1100px"><img src="assets/guide/manual/interface.png" alt="录音中：查看文字、复制及保存" loading="lazy" width="1180" height="800"><svg class="marks" viewBox="0 0 1180 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="21.0" y="658.5" width="254.0" height="47.0" rx="5"/><circle cx="23.4" cy="655.6" r="16"/><text x="23.4" y="655.6" font-size="16.8">1</text><rect x="1047.0" y="262.5" width="92.0" height="35.0" rx="5"/><circle cx="1049.4" cy="259.6" r="16"/><text x="1049.4" y="259.6" font-size="16.8">2</text><rect x="940.0" y="757.0" width="100.0" height="36.0" rx="5"/><circle cx="942.4" cy="754.1" r="16"/><text x="942.4" y="754.1" font-size="16.8">3</text><rect x="1045.5" y="757.0" width="113.0" height="36.0" rx="5"/><circle cx="1047.9" cy="754.1" r="16"/><text x="1047.9" y="754.1" font-size="16.8">4</text><rect x="962.0" y="205.5" width="82.0" height="35.0" rx="5"/><circle cx="964.4" cy="202.6" r="16"/><text x="964.4" y="202.6" font-size="16.8">5</text></svg></div><ol class="legend"><li><span class="dot">1</span>下课时停止并保存</li><li><span class="dot">2</span>复制这一段英文</li><li><span class="dot">3</span>复制尚未复制的新内容</li><li><span class="dot">4</span>查看保存文件</li><li><span class="dot">5</span>查看课堂标记</li></ol><p class="original"><a href="assets/guide/manual/interface.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<ul>
+<li>课堂标记：上课时可随手标记重点、考试、作业及截止日期的时间点，课后可快速查看该时间点附近的已保存文字。</li>
+<li>漏听补转与接缝重转：如有漏听片段且原音尚在，可通过“漏听补转”试听或只补转对应片段；本机识别接缝处有歧义时，可重新识别并对比新旧文字，确认后再替换。</li>
+<li>收音与过滤提示：云端识别前会先检测人声，并尽量过滤疑似无效的词表回显。若出现声音过小、设备断开、爆音或识别失败，界面会给出异常提示。实际识别准确度会受到收音距离、回声、背景噪声、口音及多人同时说话等因素影响。</li>
+</ul>
+</section>
+<section id="chapter-5"><h2>五、AI 陪读与翻译（赛事版推荐免费陪读）</h2>
+<p class="">可在「AI 陪读设置」中按需开启自动陪读或译文功能。识别与陪读相互独立，即使陪读失败，英文转写也不会丢失。</p>
+<figure id="figure-9"><figcaption>图 9 · 第 4 步：按需设置 AI 陪读</figcaption><div class="shot" style="max-width:670px"><img src="assets/guide/manual/onboard-ai.png" alt="第 4 步：按需设置 AI 陪读" loading="lazy" width="670" height="520"><svg class="marks" viewBox="0 0 670 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="32" y="248" width="143" height="53" rx="5"/><circle cx="34" cy="246" r="13"/><text x="34" y="246" font-size="13.7">1</text><rect x="521" y="460" width="132" height="53" rx="5"/><circle cx="523" cy="458" r="13"/><text x="523" y="458" font-size="13.7">2</text></svg></div><ol class="legend"><li><span class="dot">1</span>需要翻译时打开 AI 陪读设置</li><li><span class="dot">2</span>不需要也可进入下一步</li></ol><p class="original"><a href="assets/guide/manual/onboard-ai.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="notice">重要规则：外部聊天模式仅自动提交正式课堂的新转写。赛事免费陪读在明确启用后也支持导入录音；试录、历史记录及手动补转不自动提交。</p>
+<h3>（一）陪读风格说明</h3>
+<p class="">赛事免费陪读、Codex、DeepSeek Harness 以及三种网页版陪读均支持三种风格，软件会记住你的选择：</p>
+<ul>
+<li>快速翻译：简洁译文，赛事免费模式按内容补 1–3 条简要知识点</li>
+<li>标准翻译（默认）：译文加术语、核心原理、关键区别与必要示例</li>
+<li>深入讲解：进一步梳理概念关系、机制、易混点及应用</li>
+</ul>
+<p class="">内置 API 翻译和本机离线翻译保持纯翻译，不受陪读风格影响。</p>
+<h3>（二）可选方式</h3>
+<p class="step">0. 赛事免费陪读：使用 DeepSeek Flash，无需账号或自备密钥。每台安装（匿名安装标识）共 20 次分段陪读和 2 次手动课堂总结，不每日重置；示例音频导入同样计次。实时陪读以当前段为主，可附带同一课堂之前已经提交的最多 19 个稳定片段作为前文参考；不会读取其他课堂。首次在新手引导、设置或开始上课时选择启用，后续正式上课或导入自动发送稳定的英文转写文字和时间戳到赛事服务及 DeepSeek，不上传原始音频。可随时选择仅转写或切换渠道。服务/额度不可用时，本机转写照常；已尝试的模型调用可能计次，不自动重试。服务截至 2026 年 12 月 20 日（北京时间），以服务状态为准。</p>
+<p class="step">1. 关闭：仅转写、复制和保存英文，不向任何 AI 发送文字。</p>
+<p class="step">2. 本机离线翻译：使用新版 Microsoft Edge 的本地 Translator API。每次打开软件需点击「启用本机翻译 / 首次准备」——首次会下载语言包，之后即可离线启用，再试译示例。使用时请保持专用助手窗口运行（可最小化），关闭后需要重新启用。支持情况因 Edge 版本与设备而异。选择 small.en + 本机离线翻译后，语音识别与文本翻译均不需要云端 API，普通翻译也不会自动切换到云服务。</p>
+<figure id="figure-10"><figcaption>图 10 · 本机离线翻译</figcaption><div class="shot" style="max-width:512px"><img src="assets/guide/manual/companion-local.png" alt="本机离线翻译" loading="lazy" width="512" height="457"><svg class="marks" viewBox="0 0 512 457" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="12.0" y="204.5" width="154.0" height="45.0" rx="5"/><circle cx="15.0" cy="202.2" r="13"/><text x="15.0" y="202.2" font-size="13.7">1</text><rect x="6.5" y="263.5" width="205.0" height="45.0" rx="5"/><circle cx="15.0" cy="261.2" r="13"/><text x="15.0" y="261.2" font-size="13.7">2</text><rect x="13.5" y="323.0" width="135.0" height="44.0" rx="5"/><circle cx="15.4" cy="320.7" r="13"/><text x="15.4" y="320.7" font-size="13.7">3</text><rect x="374.5" y="402.0" width="125.0" height="44.0" rx="5"/><circle cx="376.4" cy="399.7" r="13"/><text x="376.4" y="399.7" font-size="13.7">4</text></svg></div><ol class="legend"><li><span class="dot">1</span>先检查设备与语言包</li><li><span class="dot">2</span>点击启用本机翻译 / 首次准备</li><li><span class="dot">3</span>试译示例</li><li><span class="dot">4</span>准备好后保存</li></ol><p class="original"><a href="assets/guide/manual/companion-local.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="step">3. 内置 API 翻译：填写自己的 OpenAI 兼容接口、模型及 API 密钥（可选 DeepSeek Flash 推荐参数），测试示例通过后保存；该方式也附有独立攻略，说明注册、密钥、接口填写及费用风险。密钥与接口绑定并由 Windows 加密保存，云端翻译可能产生 API 费用。</p>
+<figure id="figure-11"><figcaption>图 11 · 内置 API 翻译（可能收费）</figcaption><div class="shot" style="max-width:522px"><img src="assets/guide/manual/companion-api.png" alt="内置 API 翻译（可能收费）" loading="lazy" width="522" height="651"><svg class="marks" viewBox="0 0 522 651" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="15.0" y="163.0" width="480.0" height="46.0" rx="5"/><circle cx="16.9" cy="160.7" r="13"/><text x="16.9" y="160.7" font-size="13.7">1</text><rect x="89.0" y="217.0" width="400.0" height="34.0" rx="5"/><circle cx="91.0" cy="214.7" r="13"/><text x="91.0" y="214.7" font-size="13.7">2</text><rect x="89.0" y="260.0" width="400.0" height="34.0" rx="5"/><circle cx="91.0" cy="257.7" r="13"/><text x="91.0" y="257.7" font-size="13.7">3</text><rect x="89.0" y="302.0" width="400.0" height="34.0" rx="5"/><circle cx="91.0" cy="299.7" r="13"/><text x="91.0" y="299.7" font-size="13.7">4</text><rect x="17.0" y="392.5" width="480.0" height="47.0" rx="5"/><circle cx="18.9" cy="390.2" r="13"/><text x="18.9" y="390.2" font-size="13.7">5</text><rect x="383.5" y="598.0" width="125.0" height="44.0" rx="5"/><circle cx="385.4" cy="595.7" r="13"/><text x="385.4" y="595.7" font-size="13.7">6</text></svg></div><ol class="legend"><li><span class="dot">1</span>可使用推荐的 DeepSeek 参数</li><li><span class="dot">2</span>填写接口地址</li><li><span class="dot">3</span>填写模型名称</li><li><span class="dot">4</span>填写 API 密钥</li><li><span class="dot">5</span>测试翻译</li><li><span class="dot">6</span>测试后保存</li></ol><p class="image-note">截图中的密钥输入框为空，不需要把密钥发送给任何人。</p><p class="original"><a href="assets/guide/manual/companion-api.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="step">4. 网页陪读（豆包、DeepSeek、Gemini）：三个网站共用同一个 Edge 扩展，首次配置步骤如下：</p>
+<p class="substep">第一步：在课畔选择对应网页版并点击「安装浏览器扩展」。软件会复制扩展文件夹路径并自动打开 Edge 扩展管理。如果页面没有打开，请先点击 Edge 右上角的拼图按钮，再点击「管理扩展」。在扩展管理页面打开「开发人员模式」，点击「加载解压缩的扩展」，在文件夹窗口地址栏粘贴软件复制的路径，按回车后点击「选择文件夹」。</p>
+<figure id="figure-12"><figcaption>图 12 · 网页陪读：首次安装与连接</figcaption><div class="shot" style="max-width:512px"><img src="assets/guide/manual/companion-web.png" alt="网页陪读：首次安装与连接" loading="lazy" width="512" height="760"><svg class="marks" viewBox="0 0 512 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="91.0" y="61.0" width="400.0" height="34.0" rx="5"/><circle cx="93.0" cy="58.7" r="13"/><text x="93.0" y="58.7" font-size="13.7">1</text><rect x="16.5" y="472.0" width="237.0" height="46.0" rx="5"/><circle cx="18.4" cy="469.7" r="13"/><text x="18.4" y="469.7" font-size="13.7">2</text><rect x="258.5" y="472.0" width="237.0" height="46.0" rx="5"/><circle cx="260.4" cy="469.7" r="13"/><text x="260.4" y="469.7" font-size="13.7">3</text><rect x="16.5" y="525.0" width="237.0" height="46.0" rx="5"/><circle cx="18.4" cy="522.7" r="13"/><text x="18.4" y="522.7" font-size="13.7">4</text></svg></div><ol class="legend"><li><span class="dot">1</span>选择所需网页版</li><li><span class="dot">2</span>安装浏览器扩展</li><li><span class="dot">3</span>图文攻略</li><li><span class="dot">4</span>一键配对</li></ol><p class="original"><a href="assets/guide/manual/companion-web.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<figure id="figure-13"><figcaption>图 13 · 点击 Edge 右上角的拼图按钮</figcaption><div class="shot" style="max-width:503px"><img src="assets/guide/edge-extension-entry.png" alt="图 13 · 点击 Edge 右上角的拼图按钮" loading="lazy" width="503" height="330"></div><p class="original"><a href="assets/guide/edge-extension-entry.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<figure id="figure-13a"><figcaption>图 13 附图 · 点击管理扩展</figcaption><div class="shot" style="max-width:576px"><img src="assets/guide/edge-manage-extensions.png" alt="图 13 附图 · 点击管理扩展" loading="lazy" width="576" height="165"></div><p class="original"><a href="assets/guide/edge-manage-extensions.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<figure id="figure-14"><figcaption>图 14 · 打开开发人员模式</figcaption><div class="shot" style="max-width:714px"><img src="assets/guide/edge-developer-mode.png" alt="图 14 · 打开开发人员模式" loading="lazy" width="714" height="219"></div><p class="original"><a href="assets/guide/edge-developer-mode.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<figure id="figure-15"><figcaption>图 15 · 点击加载解压缩的扩展</figcaption><div class="shot" style="max-width:1000px"><img src="assets/guide/edge-load-unpacked.png" alt="图 15 · 点击加载解压缩的扩展" loading="lazy" width="1343" height="243"></div><p class="original"><a href="assets/guide/edge-load-unpacked.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="substep">第二步：安装成功后，再次点击 Edge 右上角的拼图按钮，即可看到「课畔 · 网页陪读」。点击打开扩展，回到软件点击「一键配对」，在两分钟内打开扩展点击「一键连接」，无需填写密钥（备用连接码仅供一键配对不可用时使用）。</p>
+<figure id="figure-15a"><figcaption>图 15 附图 · 安装成功后从扩展菜单打开课畔</figcaption><div class="shot" style="max-width:537px"><img src="assets/guide/edge-companion-menu.png" alt="图 15 附图 · 安装成功后从扩展菜单打开课畔" loading="lazy" width="537" height="171"></div><p class="original"><a href="assets/guide/edge-companion-menu.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<figure id="figure-16"><figcaption>图 16 · Edge 扩展：一键连接</figcaption><div class="shot" style="max-width:500px"><img src="assets/guide/manual/edge-extension-pair.png" alt="Edge 扩展：一键连接" loading="lazy" width="748" height="848"><svg class="marks" viewBox="0 0 748 848" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="60.0" y="438.0" width="628.0" height="78.0" rx="5"/><circle cx="62.0" cy="435.7" r="13"/><text x="62.0" y="435.7" font-size="13.7">1</text></svg></div><ol class="legend"><li><span class="dot">1</span>点击一键连接</li></ol><p class="image-note">先在课畔中点击一键配对，再在两分钟内到这里点击一键连接。</p><p class="original"><a href="assets/guide/manual/edge-extension-pair.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="substep">第三步：打开对应官方网页并登录，在一个已有聊天中点击扩展的「绑定当前聊天」。绑定成功后，再次打开右上角的「课畔 · 网页陪读」扩展，即可在「已绑定聊天」中查看。回到课畔选择已发现的聊天并保存。</p>
+<figure id="figure-17"><figcaption>图 17 · 网页中选择绑定当前聊天</figcaption><div class="shot" style="max-width:500px"><img src="assets/guide/manual/edge-extension-bind.png" alt="网页中选择绑定当前聊天" loading="lazy" width="748" height="816"><svg class="marks" viewBox="0 0 748 816" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="60.0" y="396.0" width="628.0" height="78.0" rx="5"/><circle cx="62.0" cy="393.7" r="13"/><text x="62.0" y="393.7" font-size="13.7">1</text></svg></div><ol class="legend"><li><span class="dot">1</span>绑定当前聊天</li></ol><p class="original"><a href="assets/guide/manual/edge-extension-bind.png" target="_blank" rel="noopener">查看原始截图</a></p></figure><figure id="figure-18"><figcaption>图 18 · 确认聊天已经绑定</figcaption><div class="shot" style="max-width:500px"><img src="assets/guide/manual/edge-extension-bound.png" alt="确认聊天已经绑定" loading="lazy" width="748" height="1064"><svg class="marks" viewBox="0 0 748 1064" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="60.0" y="396.0" width="628.0" height="78.0" rx="5"/><circle cx="62.0" cy="393.7" r="13"/><text x="62.0" y="393.7" font-size="13.7">1</text><rect x="32.0" y="523.5" width="684.0" height="225.0" rx="5"/><circle cx="34.0" cy="521.2" r="13"/><text x="34.0" y="521.2" font-size="13.7">2</text></svg></div><ol class="legend"><li><span class="dot">1</span>当前聊天已绑定</li><li><span class="dot">2</span>已绑定聊天列表</li></ol><p class="image-note">回到课畔，选择对应聊天并点击保存。</p><p class="original"><a href="assets/guide/manual/edge-extension-bound.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<p class="substep">使用注意：保存后平时无需再次配对或绑定；浏览器暂时休眠或断开连接时会保留原选择，恢复后自动确认连接；扩展重载时也可恢复原标签页的同一聊天。使用期间请保持所绑定标签页打开；如果关闭标签页、主动解绑、重新配对或切换到其他聊天，需要重新选择并绑定。网页收到输入并完成提交仅代表发送成功，不代表 AI 已完成翻译。限制说明：当前随附扩展尚未通过 Edge 扩展商店发布，三个网站实际登录后的页面需分别实测，且可能受网页版本及地区影响。</p>
+<p class="substep">已有用户更新软件后，请在 Edge 的「管理扩展」中重新加载「课畔 · 网页陪读」，然后刷新原聊天页面。如果扩展仍显示旧版本，请从新版课畔点击「安装浏览器扩展」，按第一步选择它复制的新文件夹。网页长时间忙碌时，尚未提交的片段会跳过，后续新片段可继续发送。</p>
+<p class="substep">长课提醒：网页版 AI 可能因上下文长度限制遗漏较早的课堂内容，影响课后总结的完整性。已保存的英文转写仍保留在本机，可在「查看保存文件」中打开或另存 TXT，再提供给 AI 整理课后总结。</p>
+<p class="step">5. DeepSeek Harness：先打开官方 Harness 桌面版，在课畔中选择「连接桌面版」，选中自己的聊天并保存。首次使用或软件提示陪读插件版本过旧时，请先完成 Harness 中的任务并从托盘完全退出，再在课畔点击「首次准备 / 更新」，软件会通过官方方式安装或更新随附的陪读插件并重新打开 Harness。平时无需重复操作，也不用手输聊天编号、授权链接或 API 密钥。若桌面插件不可用，可打开「其他连接方式（Web 备用）」（启用 Web 服务前需先退出桌面版）。</p>
+<p class="step">6. Codex：自动检测本机客户端并列出当前账户的聊天，选择用于课堂的聊天并保存；如未找到，也可手动填入有效聊天编号。</p>
+<p class="substep">本地阶段笔记（Codex、DeepSeek Harness）：在 AI 陪读设置中选择「每 10 分钟保存一次阶段笔记」。新绑定默认勾选，已有旧版绑定需主动开启并保存。开启后，软件会按 10 分钟的课堂时间段请求阶段笔记，附上对应时段的转写，取得本软件发起的笔记回复后保存到本次课堂目录，可能增加 AI 输入、输出额度消耗或费用。Harness 需要支持阶段笔记的新版桌面插件，备用 Web 连接不支持本地笔记。</p>
+<h3>（三）译文显示与状态说明</h3>
+<ul>
+<li>使用赛事免费陪读、内置 API 翻译或本机离线翻译时，译文会直接显示在英文卡片下方，并同步写入 translation_zh.txt，支持单段复制。</li>
+<li>外部客户端显示已收件时，仅表示内容已进入其处理队列。</li>
+<li>课堂总结：赛事免费陪读在正式课堂或导入结束后可手动请求免费总结（最多 2 次），确认后发送本节课英文转写与时间戳等必要资料，超长材料可能节选；成功后保存到 classroom_summary.txt。其他陪读方式：结束正式课堂并等待待处理任务完成后，可点击主界面底部「课堂总结」，确认当前绑定的聊天后手动请求 AI 根据本节课已保存的阶段笔记和英文转写进行总结。软件不会在结束录音时自动请求总结。长课会按时段选取原文或阶段笔记，并提示已知的漏转时间和节选情况。网页上下文不足时，总结可能不完整，可将保存的英文 TXT 提供给 AI 补充。Codex 和新版 Harness 的总结回复成功取回后会保存在课堂目录，网页版的总结在对应聊天中查看。</li>
+<li>英文补转后，软件会保留仍与原文相符的译文，并在受影响的已保存笔记和总结上标注旧版。需要更新整节课的总结时，可再次点击「课堂总结」（赛事免费总结最多两次）。</li>
+</ul>
+</section>
+<section id="chapter-6"><h2>六、文件保存与录音自动清理</h2>
+<ul>
+<li>保存位置：默认为当前用户的 Windows“文档”目录下的「随堂听写\课堂记录\日期\编号」（每天从 001 开始编号，不会覆盖已有文件）。若文档目录不可写，会自动使用 %LOCALAPPDATA%\LessonScribe\sessions。点击主界面「录音保存」→「更改保存位置」可以选择新的保存文件夹，点击「保存」后仅对之后开始的课堂生效；原有课堂不移动。课堂日期和保留期限按 Windows 本地时区显示。</li>
+<li>保存文件：包含 transcript.txt（英文）、transcript_timed.txt（带时间英文）、transcript.srt（字幕）等（开启 API/本机翻译时另含 translation_zh.txt；本地 AI 阶段笔记和课堂总结成功保存后，另含 classroom_checkpoints.txt 与 classroom_summary.txt 中对应的文件）。点击“查看保存文件”可查看或另存 TXT 和 SRT 文件；重新打开软件时会尝试载入最近一次已保存的转写。</li>
+</ul>
+<figure id="figure-19"><figcaption>图 19 · 查看保存文件</figcaption><div class="shot" style="max-width:850px"><img src="assets/guide/manual/saved-files.png" alt="查看保存文件" loading="lazy" width="850" height="520"><svg class="marks" viewBox="0 0 850 520" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="35.0" y="92.0" width="780.0" height="38.0" rx="5"/><circle cx="37.0" cy="89.7" r="13"/><text x="37.0" y="89.7" font-size="13.7">1</text><rect x="10.0" y="131.0" width="780.0" height="250.0" rx="5"/><circle cx="15.0" cy="128.7" r="13"/><text x="15.0" y="128.7" font-size="13.7">2</text><rect x="23.0" y="473.0" width="110.0" height="36.0" rx="5"/><circle cx="24.9" cy="470.7" r="13"/><text x="24.9" y="470.7" font-size="13.7">3</text><rect x="146.0" y="473.0" width="130.0" height="36.0" rx="5"/><circle cx="147.9" cy="470.7" r="13"/><text x="147.9" y="470.7" font-size="13.7">4</text></svg></div><ol class="legend"><li><span class="dot">1</span>当前课堂文件夹</li><li><span class="dot">2</span>选择 TXT 或 SRT 文件</li><li><span class="dot">3</span>查看选中文件</li><li><span class="dot">4</span>另存文件</li></ol><p class="original"><a href="assets/guide/manual/saved-files.png" target="_blank" rel="noopener">查看原始截图</a></p></figure>
+<ul>
+<li>正式课堂录音保存：首次引导或主界面的「录音保存」可选择不自动删除、课后 1 小时、24 小时（推荐）或 7 天自动清理。期限从录音结束时开始计算，到期后软件运行期间自动清理，并在下次启动时检查已到期的录音。已保存的文字、字幕和课堂标记不受影响。</li>
+<li>修改期限只对之后开始的正式课堂生效，不会追溯改变已录制课堂的规则。新用户跳过选择时默认不自动删除；旧用户尚未选择时沿用原来的课后 1 小时规则。长期保留录音会占用更多磁盘空间，请按需备份和管理。</li>
+<li>异常录音与漏转：出现识别失败或仍有需要补转的片段时，原始录音会暂缓自动清理，便于检查和补转。请根据界面提示及时处理。</li>
+<li>试录与导入音频处理：试录成功且文本已完整保存时，试录音频仍可以自动清理；若试录异常，则保留音频供检查。导入的录音不会删除原来的音频文件。</li>
+</ul>
+</section>
+<section id="chapter-7"><h2>七、合规授权、隐私与密钥安全</h2>
+<ul>
+<li>课堂授权：使用录音或云端识别前，请先确认课堂录音、音频上传与处理符合学校要求，并已获得必要授权。</li>
+<li>密钥安全：云端识别密钥、百炼接口地址以及内置 API 翻译密钥均由 Windows 加密存储在当前用户的应用数据目录；软件不附带共用密钥。</li>
+<li>网页扩展边界：随附的 Edge 扩展仅在已确认的聊天中填写并发送新转写，不读取账号密码、Cookie 或聊天记录，也不会自动绕过网站登录、频率限制或错误提示。</li>
+<li>诊断日志：可在软件内查看。设置、日志、加密密钥和下载缓存位于当前用户的本地应用数据目录（%LOCALAPPDATA%\LessonScribe）。请勿直接分享整个目录；如需提供日志排查问题，请先检查并删除个人信息。</li>
+</ul>
+</section>
+<section id="chapter-8"><h2>八、开源组件与许可证</h2>
+<ul>
+<li>faster-whisper：<a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener noreferrer">https://github.com/SYSTRAN/faster-whisper</a></li>
+<li>PyAudioWPatch：<a href="https://github.com/s0d3s/PyAudioWPatch" target="_blank" rel="noopener noreferrer">https://github.com/s0d3s/PyAudioWPatch</a></li>
+<li>内置英文模型：<a href="https://huggingface.co/Systran/faster-whisper-small.en" target="_blank" rel="noopener noreferrer">https://huggingface.co/Systran/faster-whisper-small.en</a>（MIT 许可证，许可全文见随安装包附带的第三方许可目录）</li>
+<li>完整组件版本、许可文本、源代码来源与构建信息见安装目录附带的 <a href="third-party-licenses/THIRD_PARTY_NOTICES.txt">第三方许可清单</a>。</li>
+</ul>
+</section>
+<section id="appendix"><h2>附：使用帮助与故障检查</h2>
+<p class="">遇到录音或识别问题时，打开新手引导再执行一次 10 秒试录，并检查声音来源、设备、模型选择及软件中的诊断日志。</p>
+<p class="code">如需重新安装，可先备份自己的课堂记录和设置，再正常卸载并重新运行安装程序。</p>
+</section>
+</main></div><footer class="foot">课畔 · 所有操作示意均为示例界面，软件实际功能和按钮以当前安装版本为准。</footer></body></html>

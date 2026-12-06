@@ -1,0 +1,26 @@
+[
+  {
+    "id": "quick-lesson",
+    "name": "快速体验 · 合成示例课堂",
+    "description": "阳生叶与阴生叶：专业术语、概念对照和课堂提问",
+    "duration_seconds": 77.2,
+    "duration_label": "1:17",
+    "file": "samples/quick-lesson.wav",
+    "transcript": "samples/quick-lesson.txt",
+    "bytes": 2468846,
+    "format": "WAV / 16 kHz / 16-bit / mono",
+    "source": "原创英文讲稿，本机 Microsoft Zira Desktop 合成朗读，非真实课堂录音。"
+  },
+  {
+    "id": "full-lesson",
+    "name": "完整体验 · 合成示例课堂",
+    "description": "植物根系变形：储藏根、支柱根、高跷根的分类及课后复习",
+    "duration_seconds": 175.7,
+    "duration_label": "2:56",
+    "file": "samples/full-lesson.wav",
+    "transcript": "samples/full-lesson.txt",
+    "bytes": 5621326,
+    "format": "WAV / 16 kHz / 16-bit / mono",
+    "source": "原创英文讲稿，本机 Microsoft Zira Desktop 合成朗读，非真实课堂录音。"
+  }
+]

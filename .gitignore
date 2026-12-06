@@ -1,0 +1,58 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.sqlite
+*.sqlite3
+*.db
+# Python generated files and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+venv/
+# Node and Cloudflare generated files
+node_modules/
+.wrangler/
+dist/
+.cache/
+# Recorded sessions and personal data
+/client/settings.json
+/client/data/
+/client/sessions/
+/client/records/
+/client/logs/
+**/classroom_records/
+**/课堂记录/
+# Model weights and compiled/binary artifacts
+/client/models/**/model.bin
+*.safetensors
+*.exe
+*.dll
+*.pyd
+*.zip
+*.7z
+*.tgz
+*.tar.gz
+*.wav
+*.mp3
+*.mp4
+# Internal release audit, not public documentation
+/docs/client-export-audit.md
+/docs/server-export-audit.md
+/docs/licensing-audit.md
+# Common OS artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Explicitly reviewed, original synthetic sample media
+!/server/pages-entry/public/samples/quick-lesson.wav
+!/server/pages-entry/public/samples/full-lesson.wav

@@ -1,0 +1,11 @@
+name = "lecside-example-pages"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "./public"
+
+[[services]]
+binding = "LECSIDE_SEARCH"
+service = "lecside-example-worker"
+
+[[r2_buckets]]
+binding = "LECSIDE_RELEASES"
+bucket_name = "lecside-example-releases"

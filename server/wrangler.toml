@@ -1,0 +1,48 @@
+name = "lecside-example-worker"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+# Avoid capturing request bodies or provider errors in Worker logs.
+[observability]
+enabled = false
+
+[durable_objects]
+bindings = [
+  { name = "QUOTA_COUNTER", class_name = "SearchQuota" },
+  { name = "CONTEST_AI_COUNTER", class_name = "ContestAIQuota" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SearchQuota"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["ContestAIQuota"]
+
+[vars]
+# Fail closed until the service owner configures an absolute cutoff and enables it.
+SEARCH_ENABLED = "false"
+SEARCH_EXPIRES_AT = ""
+CLIENT_DAILY_LIMIT = "20"
+CLIENT_MINUTE_LIMIT = "3"
+GLOBAL_DAILY_LIMIT = "300"
+GLOBAL_TOTAL_LIMIT = "3000"
+FREE_QUOTA_BUFFER = "5"
+UPSTREAM_TIMEOUT_MS = "6000"
+
+# This is intentionally independent of the Zhihu search counter and secret.
+# Set DEEPSEEK_API_KEY as a Worker Secret (never in this file) before enabling.
+CONTEST_AI_ENABLED = "false"
+CONTEST_AI_EXPIRES_AT = ""
+CONTEST_CLIENT_MINUTE_LIMIT = "22"
+CONTEST_GLOBAL_DAILY_LIMIT = "400"
+CONTEST_GLOBAL_TOTAL_LIMIT = "1600"
+CONTEST_INPUT_DAILY_BUDGET = "2000000"
+CONTEST_INPUT_TOTAL_BUDGET = "10000000"
+CONTEST_OUTPUT_DAILY_BUDGET = "1000000"
+CONTEST_OUTPUT_TOTAL_BUDGET = "3000000"
+CONTEST_TIMEOUT_MS = "40000"
+CONTEST_SUMMARY_TIMEOUT_MS = "90000"
+

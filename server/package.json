@@ -1,0 +1,19 @@
+{
+  "name": "lecside-zhihu-search-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dry-run": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "dev": "wrangler dev --local",
+    "deploy": "wrangler deploy"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}
+

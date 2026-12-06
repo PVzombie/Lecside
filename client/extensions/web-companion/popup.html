@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课畔 · 网页陪读</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="header">
+      <img class="brand" src="icons/icon-128.png" width="42" height="42" alt="">
+      <div class="header-text"><h1>网页陪读</h1><p>课畔 · Edge 扩展</p></div>
+    </header>
+    <div class="connection" id="connection" data-state="checking" role="status" aria-live="polite">
+      <span class="dot" id="connection-dot" aria-hidden="true"></span>
+      <strong id="connection-status">正在检查连接…</strong>
+    </div>
+    <section id="pair-card" class="card" hidden>
+      <h2>连接课畔</h2>
+      <p>请先在课畔中点击“一键配对”，再回到这里点击“一键连接”。</p>
+      <button type="button" id="auto-pair" class="wide primary">一键连接</button>
+      <button type="button" id="show-code" class="text-button secondary-code">使用备用连接码</button>
+      <form id="pair-form" hidden>
+        <label for="code">8 位连接码</label>
+        <p>在课畔生成 8 位连接码后输入。</p>
+        <div class="row">
+          <input id="code" type="text" inputmode="numeric" maxlength="8" autocomplete="off" pattern="[0-9]{8}" placeholder="00000000" required>
+          <button type="submit" id="pair" class="primary">连接</button>
+        </div>
+      </form>
+    </section>
+    <section class="card" id="chat-card" hidden>
+      <h2>当前网页</h2>
+      <p class="current-title" id="current-chat">正在检查…</p>
+      <button id="bind" class="wide primary" type="button" disabled>绑定当前聊天</button>
+    </section>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <section class="card" id="bindings-card" hidden>
+      <div class="section-heading"><h2>已绑定聊天</h2><span class="binding-count" id="binding-count"></span></div>
+      <div id="bindings" class="bindings" role="list" aria-label="已绑定聊天"></div>
+    </section>
+    <div id="account-actions" class="account-actions" hidden>
+      <button type="button" class="text-button" id="repair">重新配对</button>
+      <button type="button" class="text-button" id="unpair">取消配对</button>
+    </div>
+    <footer>
+      <svg class="privacy-icon" aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3 7 3v5c0 4.2-2.7 7.7-7 10-4.3-2.3-7-5.8-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/>
+      </svg>
+      <div>仅向主动绑定的聊天发送新课堂转写，不读取登录凭据或聊天历史。<br>刷新网页保留绑定；切换聊天或关闭原标签页会撤销绑定，需重新绑定。</div>
+    </footer>
+  </main>
+  <script src="identity.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

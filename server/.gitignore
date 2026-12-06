@@ -1,0 +1,16 @@
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.log
+
+
+# Local distribution and omitted third-party media
+/pages-entry/public/demo/*.mp4
+/pages-entry/public/samples/phenet-intercropping.wav
+/r2-upload-temp/
+/build*/
+/pages-entry/build*/
+*.exe

@@ -1,0 +1,4 @@
+faster-whisper==1.2.1
+PyAudioWPatch==0.2.12.8
+httpx>=0.28,<1
+websockets==15.0.1

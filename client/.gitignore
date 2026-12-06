@@ -1,0 +1,26 @@
+# Per-user and generated data (never publish)
+__pycache__/
+*.py[cod]
+.venv/
+_vendor/
+.pytest_cache/
+node_modules/
+models/cache/
+models/**/model.bin
+models/**/*.part
+*.tgz
+*.lnk
+*.dpapi
+*.bak
+*.lock
+*.log
+settings.json
+!release-template/settings.json
+sessions/
+backups/
+logs/
+plugins/
+*-client-id.txt
+.env
+.env.*
+!.env.example

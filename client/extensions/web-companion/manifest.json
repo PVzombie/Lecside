@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "课畔 · 网页陪读",
+  "version": "0.1.7",
+  "description": "主动绑定已打开的豆包、DeepSeek 或 Gemini 网页聊天，接收课畔的课堂文字。",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtzMRS1KoxJ9qLTenhxFO0cKBpjTS/MCYqLboR5kZztIen3iOPjG1wZqgoy3+0YuZfMTUq2jAkGbg/V0GSzy0cUTXj200/i8SRcNwPMAbpbuR8+A24FRMqUSAW03PqNDZ+mDsNaDLQ6NIaIbJ0XwQZgziDSisC8ahXbloyP03Jd3tUtKuxeXj2ddh39Ok8XIDBTx80r5M9CFo22d+/nmQZvTZS4nfCcdWvSzQOCLSC6i8k8Gx/6rlbXi3x6niWkPRxyoZMbfIuKH2KoedyRrowrJm8nL90i8XIOH4bVqBxRIQ9MCiUUIXCXukDcfhCxk+De6RoiTMHFyJ4Oy2/PE56QIDAQAB",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://www.doubao.com/*",
+    "https://chat.deepseek.com/*",
+    "https://gemini.google.com/*"
+  ],
+  "background": {"service_worker": "background.js"},
+  "icons": {"16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png"},
+  "action": {"default_title": "课畔 · 网页陪读", "default_popup": "popup.html", "default_icon": {"16": "icons/icon-16.png", "32": "icons/icon-32.png"}},
+  "content_scripts": [{
+    "matches": ["https://www.doubao.com/chat*", "https://chat.deepseek.com/*", "https://gemini.google.com/app*", "https://gemini.google.com/u/*/app*"],
+    "js": ["identity.js", "site-adapters.js", "content-script.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }]
+}

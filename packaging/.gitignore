@@ -1,0 +1,23 @@
+# Generated build outputs; do not publish binary distributions or toolchain caches.
+/build/dist/
+/build/work/
+/build/installer-fixture/
+/build/installer-test/
+/build/installer-metadata/
+/build/python-tools/
+/closure/payload/
+/closure/codecs/
+/closure/audio-build/ffmpeg-7.1.1/
+/installer-tools/
+/opensource-source-archives/
+/output/
+*.exe
+*.dll
+*.pyd
+*.tgz
+*.tar.gz
+*.tar.xz
+*.zip
+*.log
+__pycache__/
+*.pyc

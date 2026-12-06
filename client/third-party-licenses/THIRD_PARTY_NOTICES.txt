@@ -1,0 +1,131 @@
+随堂听写 LessonScribe — 第三方组件与许可证
+本软件使用以下第三方组件。所列组件的作者及版权归各自权利人；附带许可证及源代码仍适用其原有条款。随堂听写自身的使用许可不得限制您依第三方许可享有的权利。
+LICENSE/NOTICE 原文按实际锁定的依赖版本收集，部分锁定依赖可能未被最终冻结程序引用。为保留原文，不修改原许可证。
+
+组件及原许可证文件（已按版本归档）
+- annotated-doc 0.0.5 | MIT
+    annotated-doc-0.0.5/annotated_doc-0.0.5.dist-info__licenses__LICENSE
+- anyio 4.12.1 | MIT
+    anyio-4.12.1/anyio-4.12.1.dist-info__licenses__LICENSE
+- av 15.1.0 | BSD-3-Clause
+    av-15.1.0/av-15.1.0.dist-info__licenses__AUTHORS.rst
+    av-15.1.0/av-15.1.0.dist-info__licenses__LICENSE.txt
+- certifi 2026.10.23 | MPL-2.0
+    certifi-2026.10.23/certifi-2026.10.23.dist-info__licenses__LICENSE
+- click 8.1.8 | 见许可原文或软件元数据
+    click-8.1.8/click-8.1.8.dist-info__LICENSE.txt
+- colorama 0.4.6 | 见许可原文或软件元数据
+    colorama-0.4.6/colorama-0.4.6.dist-info__licenses__LICENSE.txt
+- coloredlogs 15.0.1 | MIT
+    coloredlogs-15.0.1/coloredlogs-15.0.1.dist-info__LICENSE.txt
+- ctranslate2 4.8.5 | MIT
+    ctranslate2-4.8.5/LICENSE
+    https://github.com/OpenNMT/CTranslate2/blob/v4.8.5/LICENSE
+- exceptiongroup 1.3.1 | 见许可原文或软件元数据
+    exceptiongroup-1.3.1/exceptiongroup-1.3.1.dist-info__licenses__LICENSE
+- faster-whisper 1.2.1 | MIT
+    faster-whisper-1.2.1/faster_whisper-1.2.1.dist-info__LICENSE
+- filelock 3.19.1 | Unlicense
+    filelock-3.19.1/filelock-3.19.1.dist-info__licenses__LICENSE
+- flatbuffers 25.12.19 | Apache 2.0
+    flatbuffers-25.12.19/LICENSE
+    https://github.com/google/flatbuffers/blob/v25.12.19/LICENSE
+- fsspec 2025.10.0 | BSD-3-Clause
+    fsspec-2025.10.0/fsspec-2025.10.0.dist-info__licenses__LICENSE
+- h11 0.16.0 | MIT
+    h11-0.16.0/h11-0.16.0.dist-info__licenses__LICENSE.txt
+- hf-xet 1.8.0 | Apache-2.0
+    hf-xet-1.8.0/hf_xet-1.8.0.dist-info__licenses__LICENSE
+- httpcore 1.0.9 | BSD-3-Clause
+    httpcore-1.0.9/httpcore-1.0.9.dist-info__licenses__LICENSE.md
+- httpx 0.28.1 | BSD-3-Clause
+    httpx-0.28.1/httpx-0.28.1.dist-info__licenses__LICENSE.md
+- huggingface_hub 1.8.0 | Apache-2.0
+    huggingface_hub-1.8.0/huggingface_hub-1.8.0.dist-info__licenses__LICENSE
+- humanfriendly 10.0 | MIT
+    humanfriendly-10.0/humanfriendly-10.0.dist-info__LICENSE.txt
+- idna 3.20 | BSD-3-Clause
+    idna-3.20/idna-3.20.dist-info__licenses__LICENSE.md
+- markdown-it-py 3.0.0 | 见许可原文或软件元数据
+    markdown-it-py-3.0.0/markdown_it_py-3.0.0.dist-info__LICENSE
+    markdown-it-py-3.0.0/markdown_it_py-3.0.0.dist-info__LICENSE.markdown-it
+- mdurl 0.1.2 | 见许可原文或软件元数据
+    mdurl-0.1.2/mdurl-0.1.2.dist-info__LICENSE
+- mpmath 1.3.0 | BSD
+    mpmath-1.3.0/mpmath-1.3.0.dist-info__LICENSE
+- numpy 2.0.2 | See original license text
+    numpy-2.0.2/numpy-2.0.2.dist-info__LICENSE.txt
+    numpy-2.0.2/numpy___core__include__numpy__random__LICENSE.txt
+    numpy-2.0.2/numpy__ma__LICENSE
+    numpy-2.0.2/numpy__random__LICENSE.md
+- onnxruntime 1.19.2 | MIT License
+    onnxruntime-1.19.2/onnxruntime__LICENSE
+    onnxruntime-1.19.2/onnxruntime__ThirdPartyNotices.txt
+- packaging 26.3 | Apache-2.0 OR BSD-2-Clause
+    packaging-26.3/packaging-26.3.dist-info__licenses__LICENSE
+    packaging-26.3/packaging-26.3.dist-info__licenses__LICENSE.APACHE
+    packaging-26.3/packaging-26.3.dist-info__licenses__LICENSE.BSD
+- protobuf 6.33.6 | 3-Clause BSD License
+    protobuf-6.33.6/protobuf-6.33.6.dist-info__LICENSE
+- PyAudioWPatch 0.2.12.8 | Apache-2.0 license
+    PyAudioWPatch-0.2.12.8/pyaudiowpatch-0.2.12.8.dist-info__licenses__LICENSE.txt
+- Pygments 2.21.0 | BSD-2-Clause
+    Pygments-2.21.0/pygments-2.21.0.dist-info__licenses__AUTHORS
+    Pygments-2.21.0/pygments-2.21.0.dist-info__licenses__LICENSE
+- pyreadline3 3.5.6 | BSD
+    pyreadline3-3.5.6/pyreadline3-3.5.6.dist-info__licenses__LICENSE.md
+- PyYAML 6.0.3 | MIT
+    PyYAML-6.0.3/pyyaml-6.0.3.dist-info__licenses__LICENSE
+- rich 15.0.0 | MIT
+    rich-15.0.0/rich-15.0.0.dist-info__licenses__LICENSE
+- shellingham 1.5.4 | ISC License
+    shellingham-1.5.4/shellingham-1.5.4.dist-info__LICENSE
+- sympy 1.14.0 | BSD
+    sympy-1.14.0/sympy-1.14.0.dist-info__licenses__AUTHORS
+    sympy-1.14.0/sympy-1.14.0.dist-info__licenses__LICENSE
+    sympy-1.14.0/sympy__parsing__latex__LICENSE.txt
+- tokenizers 0.22.2 | 见许可原文或软件元数据
+    tokenizers-0.22.2/LICENSE
+    https://github.com/huggingface/tokenizers/blob/v0.22.2/LICENSE
+- tqdm 4.70.1 | MPL-2.0 AND MIT
+    tqdm-4.70.1/tqdm-4.70.1.dist-info__licenses__LICENCE
+- typer 0.23.2 | MIT
+    typer-0.23.2/typer-0.23.2.dist-info__licenses__LICENSE
+- typing_extensions 4.16.0 | PSF-2.0
+    typing_extensions-4.16.0/typing_extensions-4.16.0.dist-info__licenses__LICENSE
+- websockets 15.0.1 | BSD-3-Clause
+    websockets-15.0.1/websockets-15.0.1.dist-info__LICENSE
+
+运行时与打包器
+- CPython 3.9.13：Python-3.9.13/LICENSE.txt
+- Tcl 8.6.12：Tcl-8.6.12/license.terms；https://github.com/tcltk/tcl/blob/core-8-6-12/license.terms
+- Tk 8.6.12：Tk-8.6.12/license.terms；https://github.com/tcltk/tk/blob/core-8-6-12/license.terms
+- PyInstaller 6.22.3（引导程序）：PyInstaller-6.22.3/COPYING.txt
+- NSIS 3.13（安装器）：NSIS-3.13/COPYING.txt；https://nsis.sourceforge.io/License
+- Whisper small.en：Whisper-small.en/LICENSE.txt 和 MODEL-NOTICE.txt
+  https://huggingface.co/Systran/faster-whisper-small.en
+
+FFmpeg 与解码库
+- PyAV 15.1.0 使用 FFmpeg 7.1.1 的共享库，实际所用库报告 LGPL version 3 or later。其原始 PyAV BSD 许可证亦附带。
+- 上游 PyAV 15.1.0 指定的 FFmpeg 构建为 PyAV-Org/pyav-ffmpeg 7.1.1-6。
+  https://github.com/PyAV-Org/PyAV/blob/v15.1.0/scripts/ffmpeg-7.1.json
+  https://github.com/PyAV-Org/pyav-ffmpeg/releases/tag/7.1.1-6
+- FFmpeg 原始源码归档：FFmpeg-7.1.1/ffmpeg-7.1.1.tar.xz
+  https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz
+  SHA-256: 733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1
+- 上游构建源码归档：FFmpeg-7.1.1/pyav-ffmpeg-7.1.1-6.tar.gz
+  https://github.com/PyAV-Org/pyav-ffmpeg/tree/7.1.1-6
+  FFmpeg-7.1.1/build-ffmpeg-7.1.1-6.py 中列明相关编解码库对应版本、来源及 SHA-256；完整源码与构建依赖须按这些版本获取。
+- FFmpeg-7.1.1/COPYING.LGPLv3、COPYING.GPLv3、LICENSE.md 均来自上游对应发布版本。
+- 相关共享库由其原有许可分别约束。包括 libx264、libx265 等的源代码与许可证见上游构建脚本所列来源。
+  https://ffmpeg.org/legal.html
+  对 LGPL 组件的修改和重新链接等权利以相关开源许可证为准。
+
+Intel OpenMP
+- 供应于 CTranslate2 4.8.5 的 libiomp5md.dll 与官方 intelopenmp.redist.win 2025.3.0.640 中 x64 DLL 的哈希完全相同。
+  SHA-256: 982233366b0afcda1e0f55a0b134097e35b779613f54ddb69e685e6cd06b755f
+  Copyright (C) 1997-2025, Intel Corporation. All rights reserved.
+  https://www.nuget.org/packages/intelopenmp.redist.win/2025.3.0.640
+  Intel-OpenMP-2025.3.0.640/license.txt、third-party-programs.txt 为官方包原文。
+- Intel OpenMP 公告引用的 oneTBB 许可文本：Intel-oneTBB-2022.3.0.380/。
+  https://www.nuget.org/packages/inteltbb.redist.win/2022.3.0.380

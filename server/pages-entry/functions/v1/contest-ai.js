@@ -1,0 +1,7 @@
+// Same-origin Pages entry; direct server-to-server binding, no credential.
+export async function onRequestPost({ request, env }) {
+  if (!env.LECSIDE_SEARCH) {
+    return Response.json({ ok: false, error: "service_disabled" }, { status: 503, headers: { "cache-control": "no-store" } });
+  }
+  return env.LECSIDE_SEARCH.fetch(request);
+}

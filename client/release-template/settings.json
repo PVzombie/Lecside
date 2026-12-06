@@ -1,0 +1,16 @@
+{
+  "course_profiles": {},
+  "course_vocabulary": {
+    "keywords": [],
+    "topic": ""
+  },
+  "delete_audio_after_transcription": true,
+  "class_audio_retention": "unset",
+  "classroom_mode": "standard",
+  "recognition_model": "",
+  "onboarding_seen": false,
+  "ai_companion": {
+    "mode": "off",
+    "style": "balanced"
+  }
+}

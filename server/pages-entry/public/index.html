@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecside · 课畔｜英文课堂实时转写与 AI 陪读 · 赛事体验</title>
+  <style>
+    :root {
+      --indigo: #2F3BB2;
+      --indigo-hover: #253096;
+      --indigo-soft: #EEF1FC;
+      --indigo-border: #C7D0F2;
+      --bg: #F6F8FC;
+      --surface: #FFFFFF;
+      --surface-muted: #F2F5FA;
+      --border: #E2E7F2;
+      --border-strong: #CFD7E8;
+      --ink: #182036;
+      --ink-secondary: #4D5970;
+      --ink-muted: #727E96;
+      --ok-bg: #EBF7F1;
+      --ok-ink: #17724B;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-card: 0 6px 20px rgba(24, 32, 54, 0.05);
+      --font-sans: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--indigo);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 顶部栏 */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .top-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid var(--indigo-border);
+      white-space: nowrap;
+    }
+
+    .pill-neutral {
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      border-color: var(--border);
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: #C7E8D7;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* 首屏 */
+    .hero {
+      padding: 40px 0 32px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+
+    /* 安装下载主区（便于切换 preparing / ready 状态） */
+    .download-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--indigo);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .download-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .download-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--indigo);
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--indigo-hover);
+      text-decoration: none;
+    }
+
+    .btn-primary:disabled {
+      background: #DCE2F0;
+      border-color: #CBD3E6;
+      color: #55617A;
+      cursor: not-allowed;
+    }
+
+    .download-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* 状态切换控制：上线时将 #download-box 的 data-release-state 改为 "ready" */
+    .download-box[data-release-state="preparing"] .state-ready {
+      display: none;
+    }
+
+    .download-box[data-release-state="ready"] .state-preparing {
+      display: none;
+    }
+
+    .download-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .download-meta .download-note { margin: 0; min-width: 0; }
+    .backup-link {
+      flex-shrink: 0;
+      color: var(--indigo);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 3px 0;
+    }
+    .download-integrity {
+      margin-top: 6px;
+      color: var(--ink-muted);
+      font-size: 12px;
+    }
+    .download-integrity summary { cursor: pointer; }
+    .download-integrity code {
+      display: block;
+      margin-top: 5px;
+      overflow-wrap: anywhere;
+    }
+    #backup-downloads { scroll-margin-top: 20px; }
+    #backup-downloads[hidden], #backup-link[hidden], #release-integrity[hidden],
+    #download-channel-note[hidden] { display: none !important; }
+    .backup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .backup-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      min-width: 0;
+    }
+    .backup-grid[data-count="1"] { grid-template-columns: minmax(0,1fr); max-width: 610px; }
+    #backup-downloads:target .section-head h2 { color: var(--indigo); }
+    .backup-card strong { display: block; color: var(--ink); }
+    .backup-card-code { color: var(--ink-secondary); font-size: 13px; margin: 4px 0 0; overflow-wrap: anywhere; }
+    .backup-card .btn-outline { flex-shrink: 0; min-height: 40px; }
+    @media (max-width: 560px) {
+      .backup-grid { grid-template-columns: minmax(0,1fr); }
+      .backup-card { padding: 14px; flex-direction: column; align-items: stretch; gap: 10px; }
+      .backup-card .btn-outline { width: 100%; }
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      text-decoration: none;
+    }
+
+    /* 醒目的系统要求 */
+    .sys-req {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .sys-req strong {
+      color: var(--indigo);
+    }
+
+    .sys-req-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      align-items: baseline;
+    }
+
+    .sys-req-sub {
+      margin: 4px 0 0;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+    }
+
+    /* 截图外框 */
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .shot-card img {
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .shot-caption {
+      margin: 8px 4px 2px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* 通用分节 */
+    .section {
+      padding: 36px 0;
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* 怎么体验 + 示例音频 */
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-list li {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .step-list strong {
+      color: var(--ink);
+    }
+
+    .fact-tip {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* 示例音频列表 */
+    .audio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .audio-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .audio-info {
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .audio-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .audio-desc {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .audio-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-sample {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: default;
+    }
+
+    .btn-sample-primary {
+      background: var(--indigo-soft);
+      border-color: var(--indigo-border);
+      color: var(--indigo);
+    }
+
+    /* 两条核心功能要点与真实截图证明 */
+    .feature-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .feature-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+    }
+
+    .feature-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .feature-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .feature-block h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .feature-block p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+
+    .bullet-list li + li {
+      margin-top: 6px;
+    }
+
+    .bullet-list strong {
+      color: var(--ink);
+    }
+
+    /* 底部状态与说明 */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .status-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .status-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .status-item p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* 页脚 */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 20px 0 28px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-col,
+      .feature-split,
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px 0 24px;
+      }
+
+      .hero h1 {
+        font-size: 26px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .top-tags {
+        justify-content: flex-start;
+      }
+
+      .panel,
+      .feature-block {
+        padding: 16px;
+      }
+
+      .audio-actions {
+        width: 100%;
+      }
+
+      .btn-sample {
+        flex: 1;
+        text-align: center;
+      }
+    }
+  
+    /* Gemini review: stable narrow layout and clear actions. */
+    .hero-grid > *, .two-col > *, .feature-split > *, .status-grid > * { min-width:0; }
+    .sample-shortcut { margin: 12px 0 2px; padding: 0 2px; font-size: 13px; color:var(--ink-secondary); }
+    .sample-shortcut strong { display:block; color:var(--ink); font-size:13px; margin-bottom:5px; }
+    .sample-shortcut-links { display:flex; flex-wrap:wrap; column-gap:12px; row-gap:6px; }
+    .sample-shortcut-links a { font-weight:600; display:inline-block; padding:4px 0; }
+    .sample-shortcut-links a:last-child {font-weight:400;color:var(--ink-secondary);}
+    .audio-item { flex-direction:column; align-items:stretch; }
+    .audio-info { min-width:0; }
+    .audio-item audio { display:block; width:100%; max-width:100%; min-width:0; }
+    .audio-actions { flex-wrap:wrap; }
+    .btn-sample { cursor:pointer; }
+    .btn-sample:hover { text-decoration:none; background:var(--indigo-soft); }
+    .status-label { flex-wrap:wrap; }
+    code,.audio-desc,.download-note { overflow-wrap:anywhere; }
+    #samples { scroll-margin-top:20px; }
+    @media (max-width:900px) { .hero-grid,.two-col,.feature-split,.status-grid { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:430px) { .container { padding:0 12px; } .panel,.feature-block,.audio-item {padding:12px;} .pill {white-space:normal;} }
+  
+    .demo-link { display:flex; align-items:center; justify-content:center; gap:9px; min-height:42px; margin:10px 0 12px; padding:8px 12px; border:1px solid var(--indigo-border); border-radius:var(--radius-md); background:var(--surface); color:var(--indigo); font-weight:650; text-decoration:none; }
+    .demo-link:hover { background:var(--indigo-soft); text-decoration:none; }
+    .demo-link:focus-visible { outline:3px solid var(--indigo-border); outline-offset:3px; }
+    .demo-link .demo-duration { color:var(--ink-muted); font-size:12px; font-weight:500; }
+    .demo-link svg { width:17px; height:17px; flex:none; }
+
+      .real-course { margin-top:18px; }
+    .real-course-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+    .real-course-header h3 { margin:0; }
+    .real-course-body { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .real-course-body strong { color:var(--ink); font-size:15px; }
+    .real-course-body p { color:var(--ink-secondary); font-size:13px; line-height:1.6; margin:5px 0; }
+    .real-course-body .real-course-meta { color:var(--ink-muted); }
+    .real-course-body .real-course-source { color:var(--ink-muted); font-size:12px; margin-top:8px; }
+    .real-course-audio { display:block; width:min(100%,400px); height:40px; margin:9px 0; }
+    .real-course-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; flex-shrink:0; }
+    .real-course-actions a { white-space:nowrap; }
+    @media(max-width:650px){.real-course{margin-top:12px}.real-course-body{flex-direction:column;align-items:stretch;gap:10px}.real-course-actions{justify-content:flex-start}.real-course-actions a{flex:1;text-align:center;justify-content:center}}
+
+  </style>
+  <link rel="icon" type="image/png" href="brand.png">
+  <script src="release.js" defer></script>
+</head>
+<body>
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="brand.png" alt="Lecside 课畔图标">
+        <div class="brand-text">
+          <span class="brand-name">课畔 · Lecside</span>
+          <span class="brand-sub">WINDOWS 英文课堂工具</span>
+        </div>
+      </div>
+      <div class="top-tags">
+        <span class="pill">知乎黑客松 S3 参赛作品</span>
+        <span class="pill pill-neutral">Windows 10 / 11 x64</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏：产品定义 + 下载主区 + 真实软件截图 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>英文课堂实时转写与 AI 陪读</h1>
+          <p class="hero-lead">
+            Windows 英文课堂助手。内置离线英文识别，支持 AI 课中翻译与知识点讲解、分段回听和课后总结，也可随时发起知乎查证。
+          </p>
+
+          
+          <div id="download-box" class="download-box" data-release-state="preparing">
+            <div class="download-head">
+              <span class="download-title">赛事体验版安装包（Windows x64）</span>
+              <span class="pill pill-neutral state-preparing">最终打包中</span>
+              <span class="pill pill-ok state-ready" id="download-ready-badge"><span class="dot" id="download-ready-dot"></span><span id="download-ready-label">可下载</span></span>
+            </div>
+
+            <!-- 状态 A：准备中（当前默认展示） -->
+            <div class="state-preparing">
+              <button type="button" class="btn-primary" disabled aria-disabled="true">
+                本部署暂无安装包
+              </button>
+              <p class="download-note">
+                源码仓库不含安装包。部署者完成打包与分发设置后，可在此展示下载。
+              </p>
+            </div>
+
+            <!-- 正式下载区域由经核验的发布信息启用 -->
+            <div class="state-ready" aria-live="polite">
+              <a class="btn-primary" id="primary-download">直接下载 Windows 赛事版安装包</a>
+              <div class="download-meta">
+                <p class="download-note" id="release-detail"></p>
+                <a class="backup-link" id="backup-link" href="#backup-downloads" hidden>备用下载 <span aria-hidden="true">↓</span></a>
+              </div>
+              <p class="download-note" id="download-channel-note" hidden></p>
+              <details class="download-integrity" id="release-integrity" hidden>
+                <summary>查看 SHA-256 校验值</summary>
+                <code id="release-sha"></code>
+              </details>
+            </div>
+          </div>
+
+          <a class="demo-link" href="/demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z" fill="currentColor"/></svg><span>观看产品演示</span><span class="demo-duration">1:36</span></a>
+
+          <div class="sample-shortcut" aria-label="配套课堂音频">
+            <strong>配套示例音频</strong>
+            <div class="sample-shortcut-links">
+              <a href="samples/quick-lesson.wav" download="Lecside-示例课堂-快速版.wav">快速版 1:17 <span aria-hidden="true">↓</span></a>
+              <a href="samples/full-lesson.wav" download="Lecside-示例课堂-完整版.wav">完整版 2:55 <span aria-hidden="true">↓</span></a>
+              <a href="#samples">试听与原稿 <span aria-hidden="true">↘</span></a>
+            </div>
+          </div>
+
+          <!-- 系统要求醒目提示 -->
+          <div class="sys-req">
+            <div class="sys-req-row">
+              <strong>系统要求：仅支持 Windows 10 / 11（64 位 x64）</strong>
+              <span>本地离线转写 · 安装后即可离线识别英文</span>
+            </div>
+            <p class="sys-req-sub">
+              手机可浏览本页及试听音频，桌面程序请在 Windows 电脑安装。
+            </p>
+          </div>
+        </div>
+
+        <figure class="shot-card" style="margin: 0;">
+          <img src="app-reference.png" alt="Lecside 课畔 Windows 客户端真实界面截图，展示合成示例课堂的英文转写、DeepSeek 翻译与讲解、回听与知乎查证入口">
+          <figcaption class="shot-caption">
+            客户端实际界面 · 合成示例课堂与真实 AI 陪读回复；体验额度为界面示例状态。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 怎么体验 + 合成示例课堂音频 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>怎么体验</h2>
+          <p>安装后可以直接录音，或下载配套英文示例体验。</p>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>三步上手</h3>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div><strong>开始录制或导入：</strong>选择麦克风或电脑声音开始上课，也可导入示例英文 WAV。</div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div><strong>AI 陪读与回听：</strong>按需开启翻译与知识点讲解，课中标记重点，录音结束后可回听原音或补转漏段。</div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div><strong>知乎查证与复盘：</strong>选中术语发起知乎查证，阅读相关讨论；在支持总结的陪读模式中，课后可主动生成课堂总结。</div>
+              </li>
+            </ol>
+            <p class="fact-tip">
+              导入示例可体验转写、回听与知乎查证；启用赛事免费陪读后还可直接查看 AI 翻译与讲解，按分段计入体验额度。
+            </p>
+          </div>
+
+          <div class="panel" id="samples">
+            <h3><span>合成示例课堂音频</span><span class="pill pill-neutral">原创英文 WAV</span></h3>
+            <div class="audio-list">
+              <article class="audio-item">
+                <div class="audio-info">
+                  <div class="audio-title"><span>快速版 · 阳生叶与阴生叶</span><span class="mono-tag">1:17 · WAV</span></div>
+                  <p class="audio-desc">体验快速转写、分段回听与术语查证。</p>
+                </div>
+                <audio controls preload="metadata" aria-label="快速版合成示例课堂试听" src="samples/quick-lesson.wav"></audio>
+                <div class="audio-actions">
+                  <a class="btn-sample btn-sample-primary" href="samples/quick-lesson.wav" download="Lecside-示例课堂-快速版.wav">下载 WAV</a>
+                  <a class="btn-sample" href="samples/quick-lesson.txt" target="_blank" rel="noopener">英文原稿</a>
+                </div>
+              </article>
+              <article class="audio-item">
+                <div class="audio-info">
+                  <div class="audio-title"><span>完整版 · 储藏根、支柱根与高跷根</span><span class="mono-tag">2:55 · WAV</span></div>
+                  <p class="audio-desc">体验连续分段、课堂标记、回听与知识查证。</p>
+                </div>
+                <audio controls preload="metadata" aria-label="完整版合成示例课堂试听" src="samples/full-lesson.wav"></audio>
+                <div class="audio-actions">
+                  <a class="btn-sample btn-sample-primary" href="samples/full-lesson.wav" download="Lecside-示例课堂-完整版.wav">下载 WAV</a>
+                  <a class="btn-sample" href="samples/full-lesson.txt" target="_blank" rel="noopener">英文原稿</a>
+                </div>
+              </article>
+            </div>
+            <p class="fact-tip">原创英文讲稿，本机合成朗读，非真实课堂录音。原稿用于核对转写结果。</p>
+          </div>
+        </div>
+          <div class="panel real-course" id="real-course">
+            <div class="real-course-header">
+              <h3>真实英文公开讲座素材</h3>
+              <span class="pill pill-neutral">真人授课 · 90 秒节选</span>
+            </div>
+            <div class="real-course-body">
+              <div>
+                <strong>欧洲作物间作研究 · Intercropping in Europe</strong>
+                <p class="real-course-meta">PHENET 欧洲农业科研项目 · Madhuri Paul · 2024.11.29 · 1:30 · WAV</p>
+                <p>真实英文教学讲座，包含自然口语、专业词汇与说话停顿，适合体验课堂转写和术语查证。</p>
+                <p class="real-course-source">开源仓库不重复分发真人录音，请通过下方原始公开讲座链接获取。</p>
+                <p class="real-course-source">原讲座 02:00–03:30 音频节选，已转为 16 kHz 单声道 WAV。来源：<a href="https://zenodo.org/records/15193947" target="_blank" rel="noopener noreferrer">PHENET 项目存档</a>；许可：<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>。</p>
+              </div>
+              <div class="real-course-actions">
+                
+                <a class="btn-sample" href="https://zenodo.org/records/15193947" target="_blank" rel="noopener noreferrer">完整讲座 ↗</a>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- 两条简明功能要点 + 原参赛版截图 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>核心功能与实测界面</h2>
+          <p>以下为客户端实际功能说明；原参赛版曾完成真实联网搜索验收。</p>
+        </div>
+
+        <div class="feature-stack">
+          <!-- 要点 1：离线转写、回听与 AI 陪读 -->
+          <article class="feature-block">
+            <span class="feature-kicker">01 · 转写、回听与 AI 陪读</span>
+            <h3>课中听课、即时理解，课后回顾</h3>
+            <ul class="bullet-list">
+              <li><strong>内置离线识别：</strong>原参赛版内置 <code>small.en</code> 英文离线模型，支持麦克风、电脑声音及导入录音。</li>
+              <li><strong>回听与漏段补转：</strong>按时间戳分段、标记重点，录音结束后可试听对应原音或补转漏段。</li>
+              <li><strong>可控 AI 陪读与总结：</strong>快速翻译、标准翻译、深入讲解三种陪读风格，支持在相应陪读模式下主动请求课堂总结。</li>
+            </ul>
+          </article>
+
+          <!-- 要点 2：知乎查证 + 真实 API 截图证明 -->
+          <article class="feature-block feature-split">
+            <div>
+              <span class="feature-kicker">02 · 官方知乎查证（原参赛版已实测）</span>
+              <h3>课堂术语查证 · 阅读知乎相关知识</h3>
+              <p>
+                选中课堂术语后编辑查询问题，查看知乎相关回答与文章，点击原文进一步阅读。已通过官方搜索 API 真实联网验证。
+              </p>
+              <ul class="bullet-list">
+                <li><strong>额度与备用方案：</strong>每台安装每日最多 20 次应用内查证（受全局额度与活动期限限制），同时提供网页搜索备用，不占应用内额度。</li>
+                <li><strong>最小化提交：</strong>仅提交确认的查询词与匿名体验标识，不上传课堂音频。</li>
+              </ul>
+            </div>
+
+            <figure class="shot-card" style="margin: 0;">
+              <div style="padding:20px"><strong>知乎查证 · 原参赛版真实界面</strong><p>源码副本不重复分发含第三方文章摘要的搜索截图，可在原参赛网站查看。</p><a href="https://lecside-contest.pages.dev/" target="_blank" rel="noopener noreferrer">查看原参赛展示 ↗</a></div>
+              <figcaption class="shot-caption">
+                知乎查证实际搜索结果曾在原参赛网站展示。
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部简洁状态与说明 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>赛事体验状态</h2>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-item">
+            <div class="status-label">
+              <span>知乎查证</span>
+              <span class="pill pill-neutral">需自行部署</span>
+            </div>
+            <p>配置并启用官方搜索服务后，每台安装每日最多 20 次，受全局额度与赛事时间限制；也可使用网页搜索。</p>
+          </div>
+
+          <div class="status-item">
+            <div class="status-label">
+              <span>赛事免费 AI 陪读</span>
+              <span class="pill pill-neutral">需自行部署</span>
+            </div>
+            <p>部署者配置并启用 AI 服务后，每台安装可体验 20 次分段陪读与 2 次手动课堂总结；受共享额度与有效期限制。</p>
+          </div>
+
+          <div class="status-item">
+            <div class="status-label">
+              <span>示例音频</span>
+              <span class="pill pill-ok"><span class="dot"></span>可下载</span>
+            </div>
+            <p>两段原创合成英文课堂音频与对照原稿已开放下载。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 备用网盘仅在配置了有效发布链接后显示 -->
+    <section class="section" id="backup-downloads" aria-labelledby="backup-title" tabindex="-1" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="backup-title">备用下载</h2>
+          <p id="backup-description">若官网直链下载偏慢，可从以下网盘获取同一赛事版安装包。</p>
+        </div>
+        <div class="backup-grid" id="mirror-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Lecside · 课畔｜知乎黑客松 S3 参赛展示与下载站</span>
+      <span>Windows 10 / 11 x64 · 知乎黑客松 S3</span>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+修订 2 的其他组件
+
+本地识别引擎内置组件的范围见本目录的“组件说明.md”。涉及 Intel oneMKL、oneDNN 和上游 CUDA 组件的许可分别位于 Intel-oneMKL-2025.3.0.453、oneDNN-3.1.1 与 NVIDIA-CUDA-12.8.1 等文件夹。录音、静音检测和证书组件的补充声明及对应资料位于“录音与运行依赖”。
+
+此 Windows 发行副本将 PyAV 扩展的音视频库引用改为 FFmpeg 7.1.1 的标准 DLL 名，将 NumPy 2.0.2 的 _multiarray_umath 和 _pocketfft_umath 两个扩展的微软运行库引用改为系统 msvcp140.dll，并更新两个组件的加载清单及文件摘要。使用的 x64 Visual C++ 运行库由 Windows 上已有的安装或微软官网下载提供。
+
+音频库构建使用 GCC 16.2.0 与 MinGW-w64。FFmpeg-7.1.1 目录的 COPYING3 和 COPYING.RUNTIME 为 GCC 对应版本的 GPLv3 许可及运行库例外，COPYING.MinGW-w64-runtime.txt 为工具链附带的运行时声明。

@@ -1,0 +1,14 @@
+随堂听写 Windows 0.8.2 修订 2 · 音频组件
+
+本软件使用 FFmpeg 项目的 FFmpeg 7.1.1 共享库，适用 GNU Lesser General Public License 2.1 或更高版本。版权归 FFmpeg 对应贡献者。许可证全文见 COPYING.LGPLv2.1，各源文件的版权声明见源码归档。PyAV 15.1.0 的 BSD 许可证另见第三方许可目录中的 av-15.1.0。
+
+完整对应源码在本目录 ffmpeg-7.1.1.tar.xz，与官方未修改的 FFmpeg 源码一致。
+来源 https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz
+SHA-256 733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1
+
+构建方法
+1. 准备 Windows x64 的 w64devkit 2.11.0，把其中的 bin 目录加入当前终端的 PATH。工具来自 https://github.com/skeeto/w64devkit/releases/tag/v2.11.0 。MinGW 运行时的声明见 COPYING.MinGW-w64-runtime.txt。
+2. 解开源码归档，把本目录的 build-audio.sh 放在源码目录的上一级。在源码根目录执行 sh ../build-audio.sh。脚本包含本次完整 configure 参数及编译命令。源码未经修改，未启用外部音视频库。
+3. 生成的共享库在各 lib 子目录下。关闭随堂听写，备份安装目录的 _internal/av.libs，再把兼容的七个库复制到那里。文件名为 avutil-59.dll、swresample-5.dll、swscale-8.dll、avcodec-61.dll、avformat-61.dll、avfilter-10.dll、avdevice-61.dll。保留同目录的加载顺序文件。启动后可导入一小段录音确认效果。
+
+购买或使用本应用不限制你依据 LGPL 修改、替换该组件，也不限制为调试此类修改而进行的逆向工程。软件按兼容的共享库接口加载，不校验买家替换后的文件哈希。
