@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lecside · 课畔｜英文课堂实时转写与 AI 陪读 · 赛事体验</title>
+  <title>Lecside · 课畔｜英文课堂实时转写，接入常用 AI</title>
   <style>
     :root {
       --indigo: #2F3BB2;
@@ -175,6 +175,8 @@
       letter-spacing: -0.01em;
       color: var(--ink);
     }
+
+    .hero h1 span { display: inline-block; white-space: nowrap; }
 
     .hero-lead {
       margin: 0 0 22px;
@@ -770,9 +772,9 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <h1>英文课堂实时转写与 AI 陪读</h1>
+          <h1><span>英文课堂实时转写，</span><span>接入常用 AI</span></h1>
           <p class="hero-lead">
-            Windows 英文课堂助手。内置离线英文识别，支持 AI 课中翻译与知识点讲解、分段回听和课后总结，也可随时发起知乎查证。
+            Windows 英文课堂助手。支持本地离线分段转写、原音回听与知乎查证；可按需接入受支持的常用网页/桌面 AI、自有兼容 API 或本机翻译。原赛事版附带免密钥体验入口，独立部署需自行配置。
           </p>
 
           
@@ -832,9 +834,9 @@
         </div>
 
         <figure class="shot-card" style="margin: 0;">
-          <img src="app-reference.png" alt="Lecside 课畔 Windows 客户端真实界面截图，展示合成示例课堂的英文转写、DeepSeek 翻译与讲解、回听与知乎查证入口">
+          <img src="app-reference.png" alt="Lecside 课畔 Windows 客户端真实界面截图，展示合成示例课堂的英文转写、原赛事通道 AI 翻译与讲解、回听与知乎查证入口">
           <figcaption class="shot-caption">
-            客户端实际界面 · 合成示例课堂与真实 AI 陪读回复；体验额度为界面示例状态。
+            原赛事版客户端实景 · 合成课堂与赛事通道真实 AI 回复；额度为示例状态。
           </figcaption>
         </figure>
       </div>
@@ -858,7 +860,7 @@
               </li>
               <li>
                 <span class="step-num">2</span>
-                <div><strong>AI 陪读与回听：</strong>按需开启翻译与知识点讲解，课中标记重点，录音结束后可回听原音或补转漏段。</div>
+                <div><strong>自选 AI 陪读与回听：</strong>在 AI 陪读设置中选择适合自己的渠道，课中标记重点，录音结束后可回听原音或补转漏段。</div>
               </li>
               <li>
                 <span class="step-num">3</span>
@@ -866,7 +868,7 @@
               </li>
             </ol>
             <p class="fact-tip">
-              导入示例可体验转写、回听与知乎查证；启用赛事免费陪读后还可直接查看 AI 翻译与讲解，按分段计入体验额度。
+              导入示例可体验转写、回听与按需启用的知乎查证；配置并启用赛事体验入口后，可在卡片中查看 AI 翻译与讲解，按分段计入额度。外部聊天渠道仅自动接收正式录音的新转写。
             </p>
           </div>
 
@@ -937,7 +939,8 @@
             <ul class="bullet-list">
               <li><strong>内置离线识别：</strong>原参赛版内置 <code>small.en</code> 英文离线模型，支持麦克风、电脑声音及导入录音。</li>
               <li><strong>回听与漏段补转：</strong>按时间戳分段、标记重点，录音结束后可试听对应原音或补转漏段。</li>
-              <li><strong>可控 AI 陪读与总结：</strong>快速翻译、标准翻译、深入讲解三种陪读风格，支持在相应陪读模式下主动请求课堂总结。</li>
+              <li><strong>多渠道 AI 陪读：</strong>受支持的网页/桌面 AI 在原聊天内承接课堂文本；自有兼容 API 与本机翻译用于内置译文；赛事通道支持同卡翻译、讲解与主动总结。</li>
+              <li><strong>按需开启：</strong>支持相应渠道的快速翻译、标准翻译与深入讲解，网页陪读需绑定自己的聊天、遵守平台规则，属于实验功能；网络陪读传输必要的课堂文字，不上传原音。</li>
             </ul>
           </article>
 
@@ -984,10 +987,10 @@
 
           <div class="status-item">
             <div class="status-label">
-              <span>赛事免费 AI 陪读</span>
+              <span>赛事 AI 体验入口</span>
               <span class="pill pill-neutral">需自行部署</span>
             </div>
-            <p>部署者配置并启用 AI 服务后，每台安装可体验 20 次分段陪读与 2 次手动课堂总结；受共享额度与有效期限制。</p>
+            <p>部署者配置并启用 AI 服务后，每台安装默认累计 20 次分段陪读与 2 次主动总结，受共享额度与有效期限制。该通道为体验入口，可随时切换自选渠道或仅转写。</p>
           </div>
 
           <div class="status-item">
